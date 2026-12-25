@@ -9,7 +9,7 @@
     <meta property="og:description" content="Páginas web, perfiles profesionales y sistemas a medida para tu negocio. Cuéntanos tu idea y recibe una propuesta.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_PE">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#eeedf3">
     <link rel="icon" type="image/webp" href="/imagenes/logo.webp" th:href="@{/imagenes/logo.webp}">
     <link rel="preload" as="font" type="font/woff2" href="/fuentes/schibsted-grotesk.woff2" th:href="@{/fuentes/schibsted-grotesk.woff2}" crossorigin>
     <!-- CSS compilado: editar frontend/input.css y ejecutar npm run build. -->
@@ -29,6 +29,7 @@
             </a>
             <nav class="cabecera__nav" aria-label="Navegación principal">
                 <a href="#servicios">Servicios</a>
+                <a href="#portafolio">Portafolio</a>
                 <a href="#alshafacturas">ALSHAFACTURAS</a>
                 <a href="#proceso">Cómo trabajamos</a>
                 <a href="#sobre-mi">Sobre mí</a>
@@ -42,6 +43,7 @@
         </div>
         <nav id="menu-movil" class="menu-movil ancho" aria-label="Navegación móvil" hidden>
                 <a href="#servicios">Servicios</a>
+                <a href="#portafolio">Portafolio</a>
                 <a href="#alshafacturas">ALSHAFACTURAS</a>
                 <a href="#proceso">Cómo trabajamos</a>
                 <a href="#sobre-mi">Sobre mí</a>
@@ -51,81 +53,150 @@
     </header>
 
     <main id="contenido">
-        <!-- PORTADA -->
+        <!-- PORTADA: el bucle 3D (static/video) lo carga site.js; sin él queda la imagen fija. -->
         <section id="inicio" class="portada">
             <div class="ancho portada__contenido">
+                <a href="#sobre-mi" class="firma">
+                    <img src="/imagenes/gustavo-perfil-400.webp" th:src="@{/imagenes/gustavo-perfil-400.webp}" alt="" width="400" height="400" decoding="async">
+                    <span><strong>Gustavo Montes</strong> Fundador de Alsha Group. Lima, Perú</span>
+                </a>
                 <div class="portada__texto">
-                    <h1>Páginas web y software para tu negocio.</h1>
+                    <h1>Páginas web y software para tu <span class="palabra" data-palabras="bodega. botica. tienda.">negocio.</span></h1>
                     <p>Creamos tu página, tu perfil profesional o el sistema que tu negocio necesita. Cuéntanos tu idea y recibe una propuesta con alcance, precio y fechas.</p>
                     <div class="acciones">
-                        <a href="#contacto" class="boton boton--claro">Cotizar mi proyecto</a>
-                        <a href="#servicios" class="boton boton--borde">Ver servicios</a>
+                        <a href="#contacto" class="boton boton--principal">Cotizar mi proyecto</a>
+                        <a href="#portafolio" class="boton boton--borde">Ver portafolio</a>
                     </div>
-                    <a href="#sobre-mi" class="firma">
-                        <img src="/imagenes/gustavo-perfil-400.webp" th:src="@{/imagenes/gustavo-perfil-400.webp}" alt="" width="400" height="400" decoding="async">
-                        <span><strong>Gustavo Montes</strong> Fundador de Alsha Group. Lima, Perú</span>
-                    </a>
                 </div>
-                <div class="portada__pantallas">
-                    <img src="/imagenes/alshafacturas-resumen-1400.webp" th:src="@{/imagenes/alshafacturas-resumen-1400.webp}" th:srcset="@{/imagenes/alshafacturas-resumen-800.webp} + ' 800w' + ', ' + @{/imagenes/alshafacturas-resumen-1400.webp} + ' 1400w' + ', ' + @{/imagenes/alshafacturas-resumen.webp} + ' 2000w'" sizes="(min-width: 1280px) 800px, (min-width: 1000px) 60vw, 130vw" class="portada__escritorio" alt="ALSHAFACTURAS, el sistema de Alsha Group, en computadora" width="2000" height="1250" decoding="async" fetchpriority="high">
-                    <img src="/imagenes/alshafacturas-venta-movil.webp" th:src="@{/imagenes/alshafacturas-venta-movil.webp}" class="portada__celular" alt="El punto de venta de ALSHAFACTURAS en un celular" width="600" height="1058" decoding="async">
+                <div class="portada__marco">
+                    <img src="/imagenes/portada-mockup.webp" th:src="@{/imagenes/portada-mockup.webp}" th:srcset="@{/imagenes/portada-mockup-720.webp} + ' 720w' + ', ' + @{/imagenes/portada-mockup.webp} + ' 1200w'" sizes="(min-width: 1000px) 58vw, 100vw" alt="Tres celulares con proyectos de Alsha Group: GreysiStore, Botica Ya y ALSHAFACTURAS" width="1200" height="1200" fetchpriority="high" decoding="async">
+                    <video data-bucle="/video/portada.mp4" data-bucle-movil="/video/portada-movil.mp4" th:attr="data-bucle=@{/video/portada.mp4},data-bucle-movil=@{/video/portada-movil.mp4}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                    <button type="button" class="portada__pausa" data-bucle-pausa hidden>Pausar</button>
                 </div>
             </div>
         </section>
 
         <!-- SERVICIOS -->
-        <section id="servicios" class="seccion seccion--suave">
+        <section id="servicios" class="seccion">
             <div class="ancho">
                 <div class="titulo">
                     <h2>Tu negocio en internet, bien presentado.</h2>
                     <p>Elige por dónde empezar. Si no lo tienes claro, cuéntanos tu caso y te orientamos.</p>
                 </div>
                 <div class="servicios">
-                <article class="servicio">
-                    <div class="servicio__foto">
-                    <a href="/imagenes/greysistore.webp" th:href="@{/imagenes/greysistore.webp}" class="ampliar " data-image-preview data-image-title="tienda GreysiStore"
-                       aria-label="Ampliar imagen: tienda GreysiStore" aria-haspopup="dialog" aria-controls="image-viewer" target="_blank" rel="noopener noreferrer">
-                        <img src="/imagenes/greysistore-portada-700.webp" th:src="@{/imagenes/greysistore-portada-700.webp}" th:srcset="@{/imagenes/greysistore-portada-700.webp} + ' 700w' + ', ' + @{/imagenes/greysistore-portada-1200.webp} + ' 1200w'" sizes="(min-width: 1280px) 600px, (min-width: 800px) 47vw, 92vw" alt="Tienda de maquillaje GreysiStore en computadora y celular" width="1200" height="673" loading="lazy" decoding="async">
-                        <span class="ampliar__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-magnifying-glass-plus"></use></svg></span>
-                    </a>
-                    <span class="servicio__nota">GreysiStore, tienda de maquillaje</span>
-                    </div>
-                    <div class="servicio__texto">
+                    <a href="#contacto" data-servicio="Página web para negocio" class="servicio servicio--web">
+                        <span class="servicio__flecha" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
                         <h3>Página web para tu negocio</h3>
-                        <p>Para mostrar lo que vendes y que tus clientes te encuentren y te escriban.</p>
-                        <ul><li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Página institucional, de campaña o tienda en línea</li><li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Catálogo de productos o servicios</li><li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Integraciones según el alcance</li></ul>
-                        <a href="#contacto" data-servicio="Página web para negocio" class="boton boton--principal">Cotizar mi página web</a>
-                    </div>
-                </article>
-                <article class="servicio">
-                    <div class="servicio__foto">
-                    <a href="/imagenes/alshagroup.webp" th:href="@{/imagenes/alshagroup.webp}" class="ampliar " data-image-preview data-image-title="perfil de Gustavo Montes en Alsha Group"
-                       aria-label="Ampliar imagen: perfil de Gustavo Montes en Alsha Group" aria-haspopup="dialog" aria-controls="image-viewer" target="_blank" rel="noopener noreferrer">
-                        <img src="/imagenes/alshagroup-portada-700.webp" th:src="@{/imagenes/alshagroup-portada-700.webp}" th:srcset="@{/imagenes/alshagroup-portada-700.webp} + ' 700w' + ', ' + @{/imagenes/alshagroup-portada-1200.webp} + ' 1200w'" sizes="(min-width: 1280px) 600px, (min-width: 800px) 47vw, 92vw" alt="Perfil de Gustavo Montes en la web de Alsha Group, en computadora y celular" width="1200" height="673" loading="lazy" decoding="async">
-                        <span class="ampliar__icono" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-magnifying-glass-plus"></use></svg></span>
+                        <p>Institucional, de campaña o tienda en línea, con tu catálogo y las integraciones que acordemos.</p>
+                        <span class="servicio__accion">Cotizar mi página web</span>
+                        <span class="servicio__mockup"><img src="/imagenes/servicio-web.webp" th:src="@{/imagenes/servicio-web.webp}" th:srcset="@{/imagenes/servicio-web-700.webp} + ' 700w' + ', ' + @{/imagenes/servicio-web.webp} + ' 1400w'" sizes="(min-width: 800px) 50vw, 100vw" alt="" width="1400" height="1000" loading="lazy" decoding="async"></span>
                     </a>
-                    <span class="servicio__nota">Alsha Group, nuestra propia web</span>
-                    </div>
-                    <div class="servicio__texto">
+                    <a href="#contacto" data-servicio="Perfil profesional" class="servicio servicio--perfil">
+                        <span class="servicio__flecha" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
                         <h3>Página de perfil profesional</h3>
-                        <p>Para presentar quién eres, mostrar tu trabajo y facilitar que te contacten.</p>
-                        <ul><li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Presentación, proyectos y servicios</li><li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Diseño adaptado a celulares</li><li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Enlaces a tus canales de contacto</li></ul>
-                        <a href="#contacto" data-servicio="Perfil profesional" class="boton boton--principal">Cotizar mi perfil web</a>
-                    </div>
-                </article>
-                </div>
-                <div class="otros">
-                    <a href="#contacto" data-servicio="Software a medida">
-                        <h3>Software a medida</h3>
-                        <p>Un sistema para tus ventas, tu inventario u otro proceso de tu negocio, definido contigo antes de empezar.</p>
-                        <span class="otros__accion">Cotizar un sistema <svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                        <p>Quién eres, tu trabajo y tus canales de contacto, bien presentados también en el celular.</p>
+                        <span class="servicio__accion">Cotizar mi perfil web</span>
+                        <span class="servicio__mockup"><img src="/imagenes/servicio-perfil.webp" th:src="@{/imagenes/servicio-perfil.webp}" th:srcset="@{/imagenes/servicio-perfil-700.webp} + ' 700w' + ', ' + @{/imagenes/servicio-perfil.webp} + ' 1000w'" sizes="(min-width: 800px) 50vw, 100vw" alt="" width="1000" height="1000" loading="lazy" decoding="async"></span>
                     </a>
-                    <a href="#contacto" data-servicio="Soporte y mantenimiento">
+                    <a href="#contacto" data-servicio="Soporte y mantenimiento" class="servicio servicio--soporte">
+                        <span class="servicio__flecha" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
                         <h3>Soporte y mantenimiento</h3>
                         <p>Correcciones, actualizaciones y ayuda para que tu página o sistema siga funcionando bien.</p>
-                        <span class="otros__accion">Pedir soporte <svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                        <span class="servicio__accion">Pedir soporte</span>
+                        <span class="servicio__mockup"><img src="/imagenes/servicio-soporte.webp" th:src="@{/imagenes/servicio-soporte.webp}" th:srcset="@{/imagenes/servicio-soporte-700.webp} + ' 700w' + ', ' + @{/imagenes/servicio-soporte.webp} + ' 1000w'" sizes="(min-width: 800px) 50vw, 100vw" alt="" width="1000" height="1000" loading="lazy" decoding="async"></span>
+                    </a>
+                    <a href="#contacto" data-servicio="Software a medida" class="servicio servicio--software">
+                        <span class="servicio__flecha" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                        <h3>Software a medida</h3>
+                        <p>Un sistema para tus ventas, tu inventario u otro proceso de tu negocio, definido contigo antes de empezar.</p>
+                        <span class="servicio__accion">Cotizar un sistema</span>
+                        <span class="servicio__mockup"><img src="/imagenes/servicio-software.webp" th:src="@{/imagenes/servicio-software.webp}" th:srcset="@{/imagenes/servicio-software-700.webp} + ' 700w' + ', ' + @{/imagenes/servicio-software.webp} + ' 1400w'" sizes="(min-width: 800px) 50vw, 100vw" alt="" width="1400" height="1000" loading="lazy" decoding="async"></span>
                     </a>
                 </div>
+            </div>
+        </section>
+
+        <!-- PORTAFOLIO: capturas completas que se desplazan dentro de su ventana al bajar. -->
+        <section id="portafolio" class="seccion portafolio">
+            <div class="ancho">
+                <div class="titulo">
+                    <h2>Portafolio: tres proyectos por dentro.</h2>
+                    <p>Una tienda, una botica y un sistema de ventas. Sigue bajando para recorrer cada uno.</p>
+                </div>
+                <ol class="proyectos">
+                <li class="proyecto proyecto--rosa">
+                    <div class="proyecto__panel">
+                        <div class="proyecto__texto">
+                            <h3>GreysiStore</h3>
+                            <p>Tienda de maquillaje y salón de belleza con pedidos por WhatsApp.</p>
+                            <ul>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Catálogo por categorías y carrito</li>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Reserva de citas del salón</li>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Panel para productos, pedidos y stock</li>
+                            </ul>
+                            <p class="proyecto__tecnica">Java, Spring Boot y Thymeleaf</p>
+                            <a href="#contacto" data-servicio="Página web para negocio" class="boton boton--tinta">Quiero una tienda así</a>
+                        </div>
+                        <div class="ventana">
+                            <div class="ventana__barra" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <div class="ventana__vista">
+                                <picture>
+                                    <source media="(max-width: 699px)" th:srcset="@{/imagenes/portafolio-greysistore-movil.webp}" width="640" height="2790">
+                                    <img src="/imagenes/portafolio-greysistore.webp" th:src="@{/imagenes/portafolio-greysistore.webp}" th:srcset="@{/imagenes/portafolio-greysistore-900.webp} + ' 900w' + ', ' + @{/imagenes/portafolio-greysistore.webp} + ' 1600w'" sizes="(min-width: 1280px) 760px, (min-width: 1000px) 60vw, 88vw" alt="Catálogo de GreysiStore con quince productos de maquillaje" width="1600" height="3050" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="proyecto proyecto--verde">
+                    <div class="proyecto__panel">
+                        <div class="proyecto__texto">
+                            <h3>Botica Ya</h3>
+                            <p>Botica en línea, hecha en equipo. Gustavo desarrolló la API del catálogo y su base de datos.</p>
+                            <ul>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Búsqueda por nombre, marca o categoría</li>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Carrito y pasos de compra</li>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Catálogo conectado a PostgreSQL</li>
+                            </ul>
+                            <p class="proyecto__tecnica">React, TypeScript, Express y PostgreSQL</p>
+                            <a href="#contacto" data-servicio="Página web para negocio" class="boton boton--tinta">Quiero una web así</a>
+                        </div>
+                        <div class="ventana">
+                            <div class="ventana__barra" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <div class="ventana__vista">
+                                <picture>
+                                    <source media="(max-width: 699px)" th:srcset="@{/imagenes/portafolio-boticaya-movil.webp}" width="640" height="2790">
+                                    <img src="/imagenes/portafolio-boticaya.webp" th:src="@{/imagenes/portafolio-boticaya.webp}" th:srcset="@{/imagenes/portafolio-boticaya-900.webp} + ' 900w' + ', ' + @{/imagenes/portafolio-boticaya.webp} + ' 1600w'" sizes="(min-width: 1280px) 760px, (min-width: 1000px) 60vw, 88vw" alt="Portada de Botica Ya con buscador y productos destacados" width="1600" height="2481" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="proyecto proyecto--lila">
+                    <div class="proyecto__panel">
+                        <div class="proyecto__texto">
+                            <h3>ALSHAFACTURAS</h3>
+                            <p>Nuestro sistema para bodegas, minimarkets y almacenes. Está en desarrollo.</p>
+                            <ul>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Ventas, compras y caja</li>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Códigos de barras con cámara o lector</li>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Usuarios con permisos por rol</li>
+                            </ul>
+                            <p class="proyecto__tecnica">React, Spring Boot y PostgreSQL</p>
+                            <a href="#alshafacturas" class="boton boton--tinta">Ver el sistema <svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+                        </div>
+                        <div class="ventana">
+                            <div class="ventana__barra" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <div class="ventana__vista">
+                                <picture>
+                                    <source media="(max-width: 699px)" th:srcset="@{/imagenes/portafolio-alshafacturas-movil.webp}" width="640" height="2790">
+                                    <img src="/imagenes/portafolio-alshafacturas.webp" th:src="@{/imagenes/portafolio-alshafacturas.webp}" th:srcset="@{/imagenes/portafolio-alshafacturas-900.webp} + ' 900w' + ', ' + @{/imagenes/portafolio-alshafacturas.webp} + ' 1600w'" sizes="(min-width: 1280px) 760px, (min-width: 1000px) 60vw, 88vw" alt="Lista de productos de ALSHAFACTURAS con precios y stock de ejemplo" width="1600" height="2062" loading="lazy" decoding="async">
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                </ol>
             </div>
         </section>
 
@@ -139,7 +210,7 @@
                     </div>
                     <div>
                         <p>Nuestro propio sistema para bodegas, minimarkets y almacenes. Tu personal entra con su cuenta y ve solo lo que le corresponde.</p>
-                        <a href="#contacto" data-servicio="ALSHAFACTURAS SaaS" class="boton boton--claro">Solicitar información</a>
+                        <a href="#contacto" data-servicio="ALSHAFACTURAS SaaS" class="boton boton--tinta">Solicitar información</a>
                     </div>
                 </div>
                 <div class="pantallas" data-pantallas>
@@ -157,6 +228,7 @@
                         <span class="pantallas__texto">Cuánto vendiste, cuánto vale tu inventario y qué toca reponer.</span>
                     </button>
                     </div>
+                    <button type="button" class="pantallas__pausa" data-pausa hidden>Pausar</button>
                     <div class="pantallas__vista">
                     <div id="pantalla-venta" class="pantalla">
                     <a href="/imagenes/alshafacturas-venta.webp" th:href="@{/imagenes/alshafacturas-venta.webp}" class="ampliar " data-image-preview data-image-title="ALSHAFACTURAS, punto de venta"
@@ -211,7 +283,7 @@
         </section>
 
         <!-- SOBRE MÍ -->
-        <section id="sobre-mi" class="seccion seccion--suave">
+        <section id="sobre-mi" class="seccion">
             <div class="ancho sobre">
                 <div class="sobre__foto">
                     <img src="/imagenes/gustavo-perfil-800.webp" th:src="@{/imagenes/gustavo-perfil-800.webp}" th:srcset="@{/imagenes/gustavo-perfil-400.webp} + ' 400w' + ', ' + @{/imagenes/gustavo-perfil-800.webp} + ' 800w' + ', ' + @{/imagenes/gustavo-perfil.webp} + ' 1254w'" sizes="(min-width: 1280px) 500px, (min-width: 900px) 40vw, 92vw" alt="Gustavo Montes, fundador de Alsha Group" width="1254" height="1254" loading="lazy" decoding="async">
@@ -324,6 +396,7 @@
                 <p class="pie__marca">Alsha <span>Group</span></p>
                 <nav aria-label="Secciones">
                 <a href="#servicios">Servicios</a>
+                <a href="#portafolio">Portafolio</a>
                 <a href="#alshafacturas">ALSHAFACTURAS</a>
                 <a href="#proceso">Cómo trabajamos</a>
                 <a href="#sobre-mi">Sobre mí</a>
@@ -339,8 +412,30 @@
                         <p>Puedes consultar sobre tus datos o solicitar su eliminación de nuestros registros de contacto escribiendo a <a href="mailto:gustavomontes2603@gmail.com">gustavomontes2603@gmail.com</a>.</p>
                     </div>
             </details>
+            <details class="aviso">
+                <summary>Créditos de las fotos de GreysiStore</summary>
+                <div class="aviso__texto">
+                    <p>Fotos de Wikimedia Commons, recortadas dentro de las capturas de la tienda.</p>
+                    <ul class="creditos">
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Red_lipstick_gold_case.jpg" target="_blank" rel="noopener noreferrer">Labial rojo lima</a>, de Doll Joints, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Lipstick_(product).jpg" target="_blank" rel="noopener noreferrer">Labial nude canela</a>, de Maria Morri, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Foundation_(cosmetics).jpg" target="_blank" rel="noopener noreferrer">Base liquida</a>, de Jen, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Beauty_sponge.jpg" target="_blank" rel="noopener noreferrer">Esponja difuminadora</a>, de Mx Lucy, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Makeup_Powder_Puffs_-_%CE%A0%CE%BF%CE%BC_%CF%80%CE%BF%CE%BD_%CE%BC%CE%B1%CE%BA%CE%B9%CE%B3%CE%B9%CE%B1%CE%B6.JPG" target="_blank" rel="noopener noreferrer">Borlas polvo</a>, de Evi Michailidou, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Eyeshadow_palette_with_25_colours.jpg" target="_blank" rel="noopener noreferrer">Paleta 25 tonos</a>, de Wilfredo Rodríguez (Wilfredor), <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Rose_Gold_Eyeshadow_Palette_%26_Brushes_-_50922168091.jpg" target="_blank" rel="noopener noreferrer">Paleta tierra dorada</a>, de geehairimages, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Eyeshadow_Palette_%26_Eyeshadow_Brushes_-_50922168141.jpg" target="_blank" rel="noopener noreferrer">Paleta terracota</a>, de geehairimages, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Mascara_(1).jpg" target="_blank" rel="noopener noreferrer">Mascara pestanas</a>, de Jen, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Eye_liner_and_mascara.jpg" target="_blank" rel="noopener noreferrer">Delineador brillo</a>, de Kyrill Poole, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:People_open_a_jar_of_cream_and_apply_skincare_indoors_during_the_day.jpg" target="_blank" rel="noopener noreferrer">Crema hidratante</a>, de Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Young_woman_applying_skincare_products_in_a_bathroom.jpg" target="_blank" rel="noopener noreferrer">Rutina noche</a>, de Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Brush-makeup-make-up-brushes_(24244266921).jpg" target="_blank" rel="noopener noreferrer">Set pinceles</a>, de www.Pixel.la Free Stock Photos, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Triangle_latex_makeup_sponges_-_%CE%A4%CF%81%CE%B9%CE%B3%CF%89%CE%BD%CE%B9%CE%BA%CE%AC_%CE%BB%CE%AC%CF%84%CE%B5%CE%BE_%CF%83%CF%86%CE%BF%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AC%CE%BA%CE%B9%CE%B1_%CE%BC%CE%B1%CE%BA%CE%B9%CE%B3%CE%B9%CE%AC%CE%B6.JPG" target="_blank" rel="noopener noreferrer">Esponjas triangulo</a>, de Evi Michailidou, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></li>
+                        <li><a href="https://commons.wikimedia.org/wiki/File:Glitter_nail_polish_bottle.jpg" target="_blank" rel="noopener noreferrer">Esmalte glitter</a>, de Romina Campos, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></li>
+                    </ul>
+                </div>
+            </details>
             <p class="pie__legal">&copy; 2026 Alsha Group, Gustavo Montes. Lima, Perú. Todos los derechos reservados.</p>
-            <p>Foto de la paleta en GreysiStore: <a href="https://commons.wikimedia.org/wiki/File:Rose_Gold_Eyeshadow_Palette_%26_Brushes_-_50922168091.jpg" target="_blank" rel="noopener noreferrer">geehairimages</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</p>
         </div>
     </footer>
 

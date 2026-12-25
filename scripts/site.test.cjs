@@ -192,3 +192,44 @@ test('Las pantallas del sistema se alternan con clic y con el teclado', () => {
     assert.equal(d.activeElement, tabs[0]);
     dom.window.close();
 });
+test('El portafolio enlaza cada proyecto con el formulario o con su sección', () => {
+    const dom = setup(), d = dom.window.document;
+    const proyectos = [...d.querySelectorAll('.proyecto')];
+    assert.deepEqual(proyectos.map(p => p.querySelector('h3').textContent), ['GreysiStore', 'Botica Ya', 'ALSHAFACTURAS']);
+    for (const proyecto of proyectos) {
+        assert.ok(proyecto.querySelector('img').alt);
+        const enlace = proyecto.querySelector('a');
+        assert.ok(d.querySelector(enlace.getAttribute('href')));
+        if (!enlace.dataset.servicio) continue;
+        enlace.click();
+        assert.equal(d.getElementById('servicio').value, enlace.dataset.servicio);
+    }
+    dom.window.close();
+});
+test('Sin movimiento disponible, el título queda completo y el recorrido automático no aparece', () => {
+    const dom = setup(), d = dom.window.document;
+    assert.equal(d.querySelector('h1').textContent, 'Páginas web y software para tu negocio.');
+    assert.equal(d.querySelector('.palabra__turno'), null);
+    assert.equal(d.querySelector('[data-pausa]').hidden, true);
+    dom.window.close();
+});
+
+test('Cada servicio es un enlace que deja elegida su opción en el formulario', () => {
+    const d = setup().window.document;
+    const servicios = [...d.querySelectorAll('.servicio')];
+    assert.equal(servicios.length, 4);
+    for (const servicio of servicios) {
+        servicio.click();
+        assert.equal(d.getElementById('servicio').value, servicio.dataset.servicio);
+    }
+});
+
+test('El bucle de la portada tiene sus archivos y no se activa sin movimiento disponible', () => {
+    const d = setup().window.document;
+    const video = d.querySelector('[data-bucle]');
+    for (const ruta of [video.dataset.bucle, video.dataset.bucleMovil]) {
+        assert.ok(fs.existsSync(path.join(root, 'src/main/resources/static', ruta)), ruta);
+    }
+    assert.equal(video.hasAttribute('src'), false);
+    assert.equal(d.querySelector('[data-bucle-pausa]').hidden, true);
+});

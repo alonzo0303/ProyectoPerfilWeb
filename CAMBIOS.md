@@ -31,8 +31,21 @@ Mejora acotada sobre la rama fotos-servicios: textos de lectura a 16 px, marcos 
 
 - Página rehecha con los colores de ALSHAFACTURAS: portada con el trazo de luz del encabezado anterior, secciones claras y tipografía propia (Schibsted Grotesk, alojada en el proyecto).
 - ALSHAFACTURAS se muestra con pantallas del sistema (punto de venta, inventario y resumen) capturadas con datos ficticios, en lugar del montaje conceptual.
-- Servicios se ilustra con webs propias (GreysiStore y Alsha Group) en lugar de montajes de ejemplo. El pie acredita la foto CC BY de la portada de GreysiStore.
+- Servicios se ilustra con webs propias (GreysiStore y Alsha Group) en lugar de montajes de ejemplo. El pie acredita las fotos de Wikimedia Commons que aparecen en las capturas de GreysiStore.
 - Nuevas secciones: software a medida, soporte y mantenimiento, y cómo trabajamos. La base técnica pasa a «Sobre mí» y se retiran el bloque de código y las tarjetas de valores.
 - Contacto con canales directos junto al formulario; el formulario sigue abriendo WhatsApp sin enviar nada por su cuenta.
 - Encabezado que se retira al bajar y vuelve al subir. Botones y enlaces de al menos 44 px; el botón flotante de WhatsApp se oculta junto al formulario.
-- Carga completa de unos 10,6 MB a menos de 0,5 MB: imágenes por tamaño de pantalla, iconos SVG, compresión y caché de un año con huella de contenido.
+- Carga completa de unos 10,6 MB a unos 0,5 MB: imágenes por tamaño de pantalla, iconos SVG, compresión y caché de un año con huella de contenido.
+
+## Mockups 3D y nueva composición
+
+- Portada clara con texto abajo a la izquierda y un bucle 3D de GreysiStore, Botica Ya y ALSHAFACTURAS en celulares. El video (`static/video`) se pide cuando la página ya cargó, se detiene fuera de la vista y tiene botón de pausa; con movimiento reducido o ahorro de datos queda la imagen fija.
+- Los cuatro servicios son tarjetas enlazadas con un mockup propio. Reemplazan las fotos ampliables y las listas anteriores.
+- Fondo gris lila en toda la página, una franja lila para ALSHAFACTURAS y el contacto oscuro con el trazo de luz.
+- Los mockups se generaron con capturas de los proyectos y datos ficticios.
+
+## Portafolio y movimiento
+
+- Nueva sección Portafolio con GreysiStore, Botica Ya (proyecto en equipo) y ALSHAFACTURAS. Cada captura completa se recorre dentro de su ventana al bajar; en celular se usa la versión móvil de cada proyecto.
+- El negocio cambia en el título. Las pantallas de ALSHAFACTURAS avanzan solas en computadora, con botón de pausa.
+- Pasos, fotos, preguntas y menú responden al desplazamiento. Todo es CSS y JavaScript propio, sin librerías, y se desactiva si el visitante pide reducir el movimiento.

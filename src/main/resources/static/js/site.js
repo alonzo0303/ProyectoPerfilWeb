@@ -1,5 +1,8 @@
 'use strict';
 
+// Respeta la preferencia del sistema de reducir el movimiento.
+const movimiento = 'matchMedia' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Menú móvil: estado visible y accesible, cierre al navegar o pulsar Escape.
 const toggle = document.getElementById('menu-toggle');
 const menu = document.getElementById('menu-movil');
@@ -112,7 +115,62 @@ document.querySelectorAll('[data-pantallas]').forEach(grupo => {
     });
     grupo.classList.add('esta-activo');
     elegir(0, false);
+
+    // Avance automático en pantallas grandes: se pausa al señalar y termina en cuanto alguien elige.
+    const pausa = grupo.querySelector('[data-pausa]');
+    if (!pausa || !movimiento || !('IntersectionObserver' in window) || !matchMedia('(min-width: 1000px)').matches) return;
+    let detenido = false;
+    const estado = {visible: false, senalado: false};
+    const actualizar = () => {
+        grupo.classList.toggle('esta-avanzando', !detenido);
+        grupo.classList.toggle('esta-en-espera', !estado.visible || estado.senalado);
+        pausa.textContent = detenido ? 'Reanudar recorrido' : 'Pausar recorrido';
+    };
+    const detener = valor => { detenido = valor; actualizar(); };
+    pausa.hidden = false;
+    pausa.addEventListener('click', () => detener(!detenido));
+    lista.addEventListener('click', () => detener(true));
+    lista.addEventListener('keydown', event => { if (event.key.startsWith('Arrow')) detener(true); });
+    const vista = grupo.querySelector('.pantallas__vista');
+    vista.addEventListener('pointerenter', () => { estado.senalado = true; actualizar(); });
+    vista.addEventListener('pointerleave', () => { estado.senalado = false; actualizar(); });
+    // La barra de progreso marca el ritmo: al completarse, pasa a la pantalla siguiente.
+    lista.addEventListener('animationend', event => {
+        if (event.animationName !== 'avance' || detenido) return;
+        elegir((pestanas.findIndex(p => p.getAttribute('aria-selected') === 'true') + 1) % pestanas.length, false);
+    });
+    new IntersectionObserver(([entry]) => { estado.visible = entry.isIntersecting; actualizar(); }, {threshold: .5}).observe(vista);
+    actualizar();
 });
+
+// La portada nombra tres negocios y termina en «negocio.»; el texto real no cambia para lectores de pantalla.
+const palabra = document.querySelector('[data-palabras]');
+if (palabra && movimiento) {
+    const turnos = palabra.dataset.palabras.split(' ');
+    const mostrar = i => {
+        palabra.querySelector('.palabra__turno')?.remove();
+        palabra.classList.toggle('esta-girando', i < turnos.length);
+        if (i >= turnos.length) return;
+        const turno = document.createElement('span');
+        turno.className = 'palabra__turno';
+        turno.setAttribute('aria-hidden', 'true');
+        turno.textContent = turnos[i];
+        palabra.append(turno);
+        setTimeout(mostrar, 1100, i + 1);
+    };
+    setTimeout(mostrar, 1500, 0);
+}
+
+// El menú señala la sección que se está leyendo.
+if ('IntersectionObserver' in window) {
+    const enlaces = new Map([...document.querySelectorAll('.cabecera__nav a')].map(a => [a.hash.slice(1), a]));
+    const seccionActual = new IntersectionObserver(entradas => entradas.forEach(({target, isIntersecting}) => {
+        const enlace = enlaces.get(target.id);
+        if (isIntersecting) enlace.setAttribute('aria-current', 'true');
+        else enlace.removeAttribute('aria-current');
+    }), {rootMargin: '-45% 0px -54% 0px'});
+    enlaces.forEach((_, id) => seccionActual.observe(document.getElementById(id)));
+}
 
 // El encabezado se retira al bajar y vuelve en cuanto se sube.
 const cabecera = document.querySelector('.cabecera');
@@ -125,3 +183,33 @@ window.addEventListener('scroll', () => {
     posicion = actual;
 }, {passive: true});
 cabecera.addEventListener('focusin', () => cabecera.classList.remove('esta-oculta'));
+
+// Portada: el bucle 3D se pide cuando la página ya cargó y se detiene fuera de la vista.
+const bucle = document.querySelector('[data-bucle]');
+const bucleBoton = document.querySelector('[data-bucle-pausa]');
+if (movimiento && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
+    let detenido = false;
+    let visible = false;
+    const actualizar = () => {
+        if (visible && !detenido) bucle.play().catch(() => {});
+        else bucle.pause();
+    };
+    bucle.addEventListener('playing', () => {
+        bucle.classList.add('esta-listo');
+        bucleBoton.hidden = false;
+    }, { once: true });
+    bucleBoton.addEventListener('click', () => {
+        detenido = !detenido;
+        bucleBoton.textContent = detenido ? 'Reanudar' : 'Pausar';
+        actualizar();
+    });
+    const iniciar = () => {
+        bucle.src = innerWidth < 700 ? bucle.dataset.bucleMovil : bucle.dataset.bucle;
+        new IntersectionObserver(([entrada]) => {
+            visible = entrada.isIntersecting;
+            actualizar();
+        }).observe(bucle);
+    };
+    if (document.readyState === 'complete') iniciar();
+    else window.addEventListener('load', iniciar, { once: true });
+}
