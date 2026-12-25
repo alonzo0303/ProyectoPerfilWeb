@@ -109,7 +109,7 @@ test('El visor abre la imagen elegida, conserva su descripción y devuelve el fo
     opener.dispatchEvent(event);
     assert.equal(event.defaultPrevented, true);
     assert.equal(d.getElementById('image-viewer').open, true);
-    assert.equal(d.getElementById('image-viewer-image').src, opener.querySelector('img').src);
+    assert.equal(d.getElementById('image-viewer-image').src, opener.href);
     assert.equal(d.getElementById('image-viewer-image').alt, opener.querySelector('img').alt);
     assert.equal(d.getElementById('image-viewer-title').textContent, opener.dataset.imageTitle);
     assert.equal(d.activeElement.id, 'image-viewer-close');
@@ -166,5 +166,29 @@ test('El zoom permite consultar el tamaño original y se restablece al cerrar', 
     assert.equal(viewer.classList.contains('is-zoomed'), false);
     assert.equal(zoom.getAttribute('aria-pressed'), 'false');
     assert.equal(viewer.querySelector('.image-viewer__body').hasAttribute('tabindex'), false);
+    dom.window.close();
+});
+
+test('Cada icono usado existe en el fragmento generado', () => {
+    const iconos = fs.readFileSync(path.join(root, 'src/main/resources/templates/fragments/iconos.html'), 'utf8');
+    const usados = [...html.matchAll(/<use href="#(i-[\w-]+)"/g)].map(m => m[1]);
+    assert.ok(usados.length > 0);
+    for (const id of usados) assert.ok(iconos.includes(`id="${id}"`), id);
+});
+test('Las imágenes declaradas para cada tamaño de pantalla existen', () => {
+    const rutas = [...html.matchAll(/@\{(\/[^}]+)\}/g)].map(m => m[1]);
+    for (const ruta of rutas) assert.ok(fs.existsSync(path.join(root, 'src/main/resources/static', ruta)), ruta);
+});
+test('Las pantallas del sistema se alternan con clic y con el teclado', () => {
+    const dom = setup(), d = dom.window.document;
+    const tabs = [...d.querySelectorAll('[role="tab"]')];
+    const visibles = () => [...d.querySelectorAll('.pantalla')].filter(p => !p.hidden).map(p => p.id);
+    assert.equal(tabs.length, 3);
+    assert.deepEqual(visibles(), ['pantalla-venta']);
+    tabs[2].click();
+    assert.deepEqual(visibles(), ['pantalla-resumen']);
+    tabs[2].dispatchEvent(new dom.window.KeyboardEvent('keydown', {key: 'ArrowDown', bubbles: true}));
+    assert.deepEqual(visibles(), ['pantalla-venta']);
+    assert.equal(d.activeElement, tabs[0]);
     dom.window.close();
 });

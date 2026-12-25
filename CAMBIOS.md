@@ -26,3 +26,13 @@ No se añadieron base de datos, pasarela de pago ni cuentas de cliente. Se deber
 ## Lectura, encuadres y visor de imágenes
 
 Mejora acotada sobre la rama fotos-servicios: textos de lectura a 16 px, marcos sin recortes y visor nativo de las cinco imágenes con zoom al tamaño original, cierre por Escape/fondo/botón, foco de regreso y alternativas sin JavaScript. Se conservan los archivos gráficos, la identidad, el encabezado, los títulos y el formulario. Se normaliza la ruta de recursos para Maven/Linux.
+
+## Rediseño y velocidad
+
+- Página rehecha con los colores de ALSHAFACTURAS: portada con el trazo de luz del encabezado anterior, secciones claras y tipografía propia (Schibsted Grotesk, alojada en el proyecto).
+- ALSHAFACTURAS se muestra con pantallas del sistema (punto de venta, inventario y resumen) capturadas con datos ficticios, en lugar del montaje conceptual.
+- Servicios se ilustra con webs propias (GreysiStore y Alsha Group) en lugar de montajes de ejemplo. El pie acredita la foto CC BY de la portada de GreysiStore.
+- Nuevas secciones: software a medida, soporte y mantenimiento, y cómo trabajamos. La base técnica pasa a «Sobre mí» y se retiran el bloque de código y las tarjetas de valores.
+- Contacto con canales directos junto al formulario; el formulario sigue abriendo WhatsApp sin enviar nada por su cuenta.
+- Encabezado que se retira al bajar y vuelve al subir. Botones y enlaces de al menos 44 px; el botón flotante de WhatsApp se oculta junto al formulario.
+- Carga completa de unos 10,6 MB a menos de 0,5 MB: imágenes por tamaño de pantalla, iconos SVG, compresión y caché de un año con huella de contenido.

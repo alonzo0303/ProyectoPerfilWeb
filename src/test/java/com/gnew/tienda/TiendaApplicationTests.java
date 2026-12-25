@@ -30,7 +30,7 @@ class TiendaApplicationTests {
         for (String path : new String[] {"/", "/alsha-inicio"}) {
             var response = get(path);
             assertEquals(200, response.statusCode());
-            assertTrue(response.body().contains("Solicitar información del SaaS"));
+            assertTrue(response.body().contains("data-servicio=\"ALSHAFACTURAS SaaS\""));
             assertTrue(response.body().contains("id=\"solicitud-form\""));
         }
     }
@@ -38,9 +38,27 @@ class TiendaApplicationTests {
     @Test
     void estilosScriptsEImagenesEstanDisponibles() throws Exception {
         for (String path : new String[] {"/css/site.css", "/js/site.js",
-                "/imagenes/logo.webp", "/imagenes/facturas.webp",
-                "/vendor/fontawesome/css/all.min.css"}) {
+                "/imagenes/logo.webp", "/imagenes/alshafacturas-venta.webp",
+                "/fuentes/schibsted-grotesk.woff2", "/js/image-viewer.js", "/imagenes/alshagroup-portada-700.webp"}) {
             assertEquals(200, get(path).statusCode(), path);
+        }
+    }
+
+    @Test
+    void losRecursosDeLaPaginaLlevanHuellaYSeGuardanEnElNavegador() throws Exception {
+        String html = get("/").body();
+        assertTrue(html.contains("id=\"i-whatsapp\""), "Faltan los iconos SVG");
+        var recursos = java.util.regex.Pattern.compile("/(?:css|js|imagenes|fuentes)/[\\w-]+\\.\\w+")
+                .matcher(html).results().map(java.util.regex.MatchResult::group)
+                .filter(ruta -> !ruta.matches(".*-[0-9a-f]{32}\\.\\w+")).toList();
+        assertTrue(recursos.isEmpty(), "Recursos sin huella: " + recursos);
+        var conHuella = java.util.regex.Pattern.compile("/(?:css|js|imagenes|fuentes)/[\\w-]+-[0-9a-f]{32}\\.\\w+")
+                .matcher(html).results().map(java.util.regex.MatchResult::group).distinct().toList();
+        assertFalse(conHuella.isEmpty());
+        for (String path : conHuella) {
+            var response = get(path);
+            assertEquals(200, response.statusCode(), path);
+            assertTrue(response.headers().firstValue("Cache-Control").orElse("").contains("max-age=31536000"), path);
         }
     }
 }

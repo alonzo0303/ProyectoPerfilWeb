@@ -75,3 +75,53 @@ updateService();
 document.querySelector('a[href="#privacidad"]').addEventListener('click', () => {
     document.getElementById('privacidad').open = true;
 });
+
+// El botón flotante se retira mientras el formulario está a la vista para no tapar sus campos.
+const floating = document.getElementById('whatsapp-flotante');
+if (floating && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+        floating.classList.toggle('esta-oculto', entry.isIntersecting);
+    }, {rootMargin: '0px 0px -25% 0px'}).observe(form);
+}
+
+// Pantallas de ALSHAFACTURAS: sin JavaScript se muestran todas, una debajo de otra.
+document.querySelectorAll('[data-pantallas]').forEach(grupo => {
+    const lista = grupo.querySelector('.pantallas__lista');
+    const pestanas = [...lista.querySelectorAll('[data-pantalla]')];
+    const paneles = pestanas.map(p => document.getElementById(p.dataset.pantalla));
+    function elegir(indice, enfocar) {
+        pestanas.forEach((pestana, i) => {
+            pestana.setAttribute('aria-selected', String(i === indice));
+            pestana.tabIndex = i === indice ? 0 : -1;
+            paneles[i].hidden = i !== indice;
+        });
+        if (enfocar) pestanas[indice].focus();
+    }
+    lista.setAttribute('role', 'tablist');
+    pestanas.forEach((pestana, i) => {
+        pestana.setAttribute('role', 'tab');
+        paneles[i].setAttribute('role', 'tabpanel');
+        paneles[i].setAttribute('aria-labelledby', pestana.id);
+        pestana.addEventListener('click', () => elegir(i, false));
+        pestana.addEventListener('keydown', event => {
+            const paso = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[event.key];
+            if (!paso) return;
+            event.preventDefault();
+            elegir((i + paso + pestanas.length) % pestanas.length, true);
+        });
+    });
+    grupo.classList.add('esta-activo');
+    elegir(0, false);
+});
+
+// El encabezado se retira al bajar y vuelve en cuanto se sube.
+const cabecera = document.querySelector('.cabecera');
+let posicion = window.scrollY;
+window.addEventListener('scroll', () => {
+    const actual = Math.max(0, window.scrollY);
+    if (Math.abs(actual - posicion) < 6) return;
+    const ocultar = actual > posicion && actual > 200 && menu.hidden && !cabecera.contains(document.activeElement);
+    cabecera.classList.toggle('esta-oculta', ocultar);
+    posicion = actual;
+}, {passive: true});
+cabecera.addEventListener('focusin', () => cabecera.classList.remove('esta-oculta'));

@@ -59,7 +59,8 @@
             status.textContent = 'Cargando imagen…';
             status.hidden = false;
             original.href = link.href;
-            image.src = thumbnail.currentSrc || thumbnail.src;
+            // La miniatura es ligera; el visor carga el archivo completo.
+            image.src = link.href;
             close.focus({preventScroll: true});
         });
     });

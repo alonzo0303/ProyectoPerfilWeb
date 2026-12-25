@@ -1,6 +1,6 @@
 # Alsha Group — Web comercial
 
-Página de presentación y captación de solicitudes para perfiles profesionales, páginas web, software a medida y ALSHAFACTURAS SaaS. Mantiene Spring Boot, Thymeleaf y el diseño morado.
+Página de presentación y captación de solicitudes para perfiles profesionales, páginas web, software a medida y ALSHAFACTURAS SaaS. Usa Spring Boot, Thymeleaf y los colores de ALSHAFACTURAS.
 
 ## Qué hace esta versión
 
@@ -49,7 +49,7 @@ npm run build
 npm test
 ```
 
-`npm run build` copia Font Awesome y compila Tailwind. Ejecútalo después de cambiar clases en HTML o JavaScript. Para trabajar estilos continuamente: `npm run watch:css`.
+`npm run build` genera los iconos SVG que usa la página y compila Tailwind. Para añadir un icono, agrégalo a la lista de `scripts/copy-vendor.cjs`. Ejecútalo después de cambiar clases en HTML o JavaScript. Para trabajar estilos continuamente: `npm run watch:css`.
 
 Se fijan las versiones de dependencias y se incluye `package-lock.json`. Los recursos generados se entregan y deben conservarse al empaquetar.
 
@@ -57,10 +57,12 @@ Se fijan las versiones de dependencias y se incluye `package-lock.json`. Los rec
 
 - `src/main/java/com/gnew/tienda/`: arranque y controlador de inicio. Se conserva el paquete Java para evitar cambios innecesarios.
 - `src/main/resources/templates/index.html`: contenido y estructura comercial, organizados mediante comentarios de sección.
-- `src/main/resources/static/js/site.js`: menú y apertura directa de consultas en WhatsApp; no usa almacenamiento local ni hace peticiones de red.
+- `src/main/resources/static/js/site.js`: menú, pantallas de ALSHAFACTURAS y apertura directa de consultas en WhatsApp; no usa almacenamiento local ni hace peticiones de red.
 - `src/main/resources/static/css/site.css`: resultado generado; editar `frontend/input.css` para reglas propias.
-- `src/main/resources/static/imagenes/`: imágenes WebP.
-- `src/main/resources/static/vendor/`: iconos, fuentes y licencia de Font Awesome.
+- `src/main/resources/static/imagenes/`: imágenes WebP. Los sufijos `-400` a `-1400` son versiones por ancho y `-movil` son capturas de celular; si cambias una imagen, vuelve a generar las suyas.
+- `src/main/resources/static/fuentes/`: tipografía y su licencia; las copia `npm run build`.
+- `src/main/resources/templates/fragments/iconos.html`: iconos SVG generados; no editar a mano.
+- `src/main/resources/static/vendor/`: licencia de Font Awesome.
 - `frontend/input.css` y `tailwind.config.cjs`: estilos fuente y configuración de compilación.
 - `scripts/`: copia de recursos y pruebas funcionales del navegador simulado.
 - `src/test/`: prueba de arranque de Spring.
