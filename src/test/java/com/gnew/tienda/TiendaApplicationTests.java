@@ -38,7 +38,7 @@ class TiendaApplicationTests {
     @Test
     void estilosScriptsEImagenesEstanDisponibles() throws Exception {
         for (String path : new String[] {"/css/site.css", "/js/site.js",
-                "/imagenes/logo.webp", "/imagenes/alshafacturas-venta.webp",
+                "/imagenes/simbolo.svg", "/imagenes/icono.svg", "/favicon.ico", "/imagenes/alshafacturas-venta.webp",
                 "/fuentes/schibsted-grotesk.woff2", "/js/image-viewer.js", "/imagenes/servicio-perfil-700.webp"}) {
             assertEquals(200, get(path).statusCode(), path);
         }

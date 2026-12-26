@@ -10,7 +10,9 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_PE">
     <meta name="theme-color" content="#eeedf3">
-    <link rel="icon" type="image/webp" href="/imagenes/logo.webp" th:href="@{/imagenes/logo.webp}">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="/imagenes/icono.svg" th:href="@{/imagenes/icono.svg}">
+    <link rel="apple-touch-icon" href="/imagenes/icono-180.png" th:href="@{/imagenes/icono-180.png}">
     <link rel="preload" as="font" type="font/woff2" href="/fuentes/schibsted-grotesk.woff2" th:href="@{/fuentes/schibsted-grotesk.woff2}" crossorigin>
     <!-- CSS compilado: editar frontend/input.css y ejecutar npm run build. -->
     <link rel="stylesheet" href="/css/site.css" th:href="@{/css/site.css}">
@@ -24,7 +26,7 @@
     <header class="cabecera">
         <div class="cabecera__barra ancho">
             <a href="#inicio" class="marca">
-                <img src="/imagenes/simbolo.webp" th:src="@{/imagenes/simbolo.webp}" alt="" width="240" height="156">
+                <img src="/imagenes/simbolo.svg" th:src="@{/imagenes/simbolo.svg}" alt="" width="358" height="200">
                 <span>Alsha <span>Group</span></span>
             </a>
             <nav class="cabecera__nav" aria-label="Navegación principal">
