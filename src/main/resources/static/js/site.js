@@ -258,3 +258,10 @@ if (movimiento && matchMedia('(hover: hover) and (pointer: fine)').matches) {
         }, {once: true});
     });
 }
+
+// Guarda la pantalla «Volvemos en un momento» para mostrarla si la web no responde.
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js', {updateViaCache: 'none'}).catch(() => {});
+    });
+}

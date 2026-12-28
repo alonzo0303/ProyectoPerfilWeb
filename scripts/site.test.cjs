@@ -238,3 +238,14 @@ test('Los enlaces de cotizar de la cabecera y la portada abren WhatsApp con el m
         assert.ok(url.searchParams.get('text').includes('cotizar'));
     }
 });
+test('La pantalla de web caída solo usa archivos que sw.js guarda', () => {
+    const estaticos = path.join(root, 'src/main/resources/static');
+    const sw = fs.readFileSync(path.join(estaticos, 'sw.js'), 'utf8');
+    const guardados = [...sw.matchAll(/'(\/[\w./-]+\.\w+)'/g)].map(m => m[1]);
+    for (const ruta of guardados) assert.ok(fs.existsSync(path.join(estaticos, ruta)), ruta);
+    const d = new JSDOM(fs.readFileSync(path.join(estaticos, 'sin-conexion.html'), 'utf8')).window.document;
+    for (const el of d.querySelectorAll('[src],link[href]')) {
+        assert.ok(guardados.includes(el.getAttribute('src') || el.getAttribute('href')), el.outerHTML);
+    }
+    assert.ok(d.querySelector('a[href^="https://wa.me/51932341719"]'));
+});

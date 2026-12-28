@@ -56,3 +56,8 @@ Mejora acotada sobre la rama fotos-servicios: textos de lectura a 16 px, marcos 
 - Menú flotante siempre visible, portada con piezas de los proyectos, presentación en carpeta, tres proyectos en abanico, cinta de servicios, tablero de herramientas y el nombre a todo el ancho en el pie.
 - Un botón detiene las piezas y la cinta. Todo el movimiento es CSS y JavaScript propio y se desactiva si el visitante pide reducirlo.
 - Se retiran el video de la portada y las capturas grandes que ya no se usan. Los logotipos de tecnologías (`tec-*.svg`) pertenecen a sus dueños.
+
+## Web caída y direcciones equivocadas
+
+- `error.html` reemplaza la página de error de Spring para direcciones inexistentes y fallos internos.
+- `sw.js` guarda `sin-conexion.html` en la primera visita y la muestra si el servidor o la conexión fallan; reintenta sola cada 8 segundos. Quien nunca entró ve el error de su navegador: eso se cubre en el alojamiento.

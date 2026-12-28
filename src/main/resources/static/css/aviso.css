@@ -1,0 +1,22 @@
+/* Pantallas de error y de web caída. No depende de site.css: sw.js guarda este archivo para usarlo sin conexión. */
+@font-face { font-family: "Schibsted Grotesk"; src: url("../fuentes/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 2rem 1.25rem; background: #0a5cf0; color: #fff; font: 1.125rem/1.55 "Schibsted Grotesk", system-ui, sans-serif; text-align: center; }
+.trazo { display: block; width: min(66vw, 24rem); height: auto; margin: 0 auto 2rem; overflow: visible; }
+.trazo mask path { fill: none; stroke: #fff; stroke-width: 34; stroke-dasharray: 1; }
+.trazo__a { fill: #fff; }
+.trazo__g { fill: #bcd6ff; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); font-weight: 800; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+p { max-width: 30rem; margin: 1rem auto 1.75rem; }
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.boton { display: inline-flex; align-items: center; min-height: 52px; padding: .75rem 1.625rem; border: 2px solid #fff; border-radius: 99px; background: #fff; color: #0b2560; font: inherit; font-size: 1.0625rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.boton--linea { background: none; color: #fff; }
+.boton:hover { border-color: #bcd6ff; background: #bcd6ff; color: #0b2560; }
+.boton:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .trazo mask path { animation: trazar 1.4s cubic-bezier(.6, 0, .3, 1) both; }
+  .trazo mask + mask path { animation-delay: .35s; }
+  .esperando .trazo mask path { animation: esperar 3.6s cubic-bezier(.6, 0, .3, 1) infinite both; }
+}
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes esperar { 0% { stroke-dashoffset: 1; } 40%, 72% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
