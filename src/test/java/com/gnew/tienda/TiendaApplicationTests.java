@@ -36,9 +36,22 @@ class TiendaApplicationTests {
     }
 
     @Test
+    void unaDireccionInexistenteMuestraLaPantallaDeAlshaGroup() throws Exception {
+        try (var client = HttpClient.newHttpClient()) {
+            var response = client.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/no-existe"))
+                    .header("Accept", "text/html").GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(404, response.statusCode());
+            assertTrue(response.body().contains("No encontramos esa página."));
+            assertFalse(response.body().contains("Whitelabel"));
+            assertFalse(response.body().contains("Algo falló"));
+        }
+    }
+
+    @Test
     void estilosScriptsEImagenesEstanDisponibles() throws Exception {
         for (String path : new String[] {"/css/site.css", "/js/site.js",
-                "/imagenes/logo.webp", "/imagenes/alshafacturas-venta.webp",
+                "/imagenes/simbolo.svg", "/imagenes/icono.svg", "/favicon.ico", "/sw.js", "/sin-conexion.html", "/css/aviso.css",
+                "/imagenes/alshafacturas-venta.webp",
                 "/fuentes/schibsted-grotesk.woff2", "/js/image-viewer.js", "/imagenes/servicio-perfil-700.webp"}) {
             assertEquals(200, get(path).statusCode(), path);
         }

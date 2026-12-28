@@ -9,8 +9,10 @@
     <meta property="og:description" content="Páginas web, perfiles profesionales y sistemas a medida para tu negocio. Cuéntanos tu idea y recibe una propuesta.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_PE">
-    <meta name="theme-color" content="#eeedf3">
-    <link rel="icon" type="image/webp" href="/imagenes/logo.webp" th:href="@{/imagenes/logo.webp}">
+    <meta name="theme-color" content="#0a5cf0">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="/imagenes/icono.svg" th:href="@{/imagenes/icono.svg}">
+    <link rel="apple-touch-icon" href="/imagenes/icono-180.png" th:href="@{/imagenes/icono-180.png}">
     <link rel="preload" as="font" type="font/woff2" href="/fuentes/schibsted-grotesk.woff2" th:href="@{/fuentes/schibsted-grotesk.woff2}" crossorigin>
     <!-- CSS compilado: editar frontend/input.css y ejecutar npm run build. -->
     <link rel="stylesheet" href="/css/site.css" th:href="@{/css/site.css}">
@@ -20,161 +22,127 @@
     <th:block th:replace="~{fragments/iconos :: iconos}"></th:block>
     <a href="#contenido" class="saltar">Saltar al contenido</a>
 
-    <!-- ENCABEZADO -->
+    <!-- ENCABEZADO: menú flotante -->
     <header class="cabecera">
-        <div class="cabecera__barra ancho">
+        <div class="cabecera__barra">
             <a href="#inicio" class="marca">
-                <img src="/imagenes/simbolo.webp" th:src="@{/imagenes/simbolo.webp}" alt="" width="240" height="156">
+                <img src="/imagenes/simbolo.svg" th:src="@{/imagenes/simbolo.svg}" alt="" width="358" height="200">
                 <span>Alsha <span>Group</span></span>
             </a>
             <nav class="cabecera__nav" aria-label="Navegación principal">
-                <a href="#servicios">Servicios</a>
+                <a href="#sobre-mi">Conóceme</a>
                 <a href="#portafolio">Portafolio</a>
+                <a href="#servicios">Servicios</a>
                 <a href="#alshafacturas">ALSHAFACTURAS</a>
                 <a href="#proceso">Cómo trabajamos</a>
-                <a href="#sobre-mi">Sobre mí</a>
                 <a href="#preguntas">Preguntas</a>
             </nav>
-            <a href="#contacto" class="boton boton--principal cabecera__cotizar">Cotizar</a>
+            <a href="https://wa.me/51932341719?text=Hola%2C%20quiero%20cotizar%20mi%20proyecto." target="_blank" rel="noopener noreferrer" class="boton boton--noche cabecera__cotizar">Cotizar</a>
             <!-- Conserva este identificador: lo utiliza site.js -->
             <button id="menu-toggle" class="cabecera__menu" type="button" aria-controls="menu-movil" aria-expanded="false">
                 <svg class="icono" aria-hidden="true"><use href="#i-bars"></use></svg> Menú
             </button>
-        </div>
-        <nav id="menu-movil" class="menu-movil ancho" aria-label="Navegación móvil" hidden>
-                <a href="#servicios">Servicios</a>
+            <nav id="menu-movil" class="menu-movil" aria-label="Navegación móvil" hidden>
+                <a href="#sobre-mi">Conóceme</a>
                 <a href="#portafolio">Portafolio</a>
+                <a href="#servicios">Servicios</a>
                 <a href="#alshafacturas">ALSHAFACTURAS</a>
                 <a href="#proceso">Cómo trabajamos</a>
-                <a href="#sobre-mi">Sobre mí</a>
                 <a href="#preguntas">Preguntas</a>
                 <a href="#contacto">Contacto</a>
-        </nav>
+            </nav>
+        </div>
     </header>
-
     <main id="contenido">
-        <!-- PORTADA: el bucle 3D (static/video) lo carga site.js; sin él queda la imagen fija. -->
+        <!-- PORTADA: el lazo se dibuja al entrar y los proyectos flotan alrededor. -->
         <section id="inicio" class="portada">
-            <div class="ancho portada__contenido">
-                <a href="#sobre-mi" class="firma">
-                    <img src="/imagenes/gustavo-perfil-400.webp" th:src="@{/imagenes/gustavo-perfil-400.webp}" alt="" width="400" height="400" decoding="async">
-                    <span><strong>Gustavo Montes</strong> Fundador de Alsha Group. Lima, Perú</span>
-                </a>
-                <div class="portada__texto">
-                    <h1>Páginas web y software para tu <span class="palabra" data-palabras="bodega. botica. tienda.">negocio.</span></h1>
-                    <p>Creamos tu página, tu perfil profesional o el sistema que tu negocio necesita. Cuéntanos tu idea y recibe una propuesta con alcance, precio y fechas.</p>
-                    <div class="acciones">
-                        <a href="#contacto" class="boton boton--principal">Cotizar mi proyecto</a>
-                        <a href="#portafolio" class="boton boton--borde">Ver portafolio</a>
+            <div class="piezas" aria-hidden="true">
+                <span class="pieza pieza--1"><img src="/imagenes/pieza-1.webp" th:src="@{/imagenes/pieza-1.webp}" alt="" decoding="async"></span>
+                <span class="pieza pieza--2"><img src="/imagenes/pieza-2.webp" th:src="@{/imagenes/pieza-2.webp}" alt="" decoding="async"></span>
+                <span class="pieza pieza--3"><img src="/imagenes/pieza-3.webp" th:src="@{/imagenes/pieza-3.webp}" alt="" decoding="async"></span>
+                <span class="pieza pieza--4"><img src="/imagenes/pieza-4.webp" th:src="@{/imagenes/pieza-4.webp}" alt="" decoding="async"></span>
+                <span class="pieza pieza--5"><img src="/imagenes/pieza-5.webp" th:src="@{/imagenes/pieza-5.webp}" alt="" decoding="async"></span>
+                <span class="pieza pieza--6"><img src="/imagenes/pieza-6.webp" th:src="@{/imagenes/pieza-6.webp}" alt="" decoding="async"></span>
+                <span class="pieza pieza--7"><img src="/imagenes/pieza-7.webp" th:src="@{/imagenes/pieza-7.webp}" alt="" decoding="async"></span>
+                <span class="pieza pieza--8"><img src="/imagenes/pieza-8.webp" th:src="@{/imagenes/pieza-8.webp}" alt="" decoding="async"></span>
+            </div>
+            <div class="portada__texto">
+                <svg class="trazo" viewBox="-38.29 -2.92 317.29 178.04" aria-hidden="true">
+                    <mask id="trazo-a" maskUnits="userSpaceOnUse" x="-60" y="-20" width="360" height="220"><path pathLength="1" d="M176.6 142L109.63 26A22.67 22.67 0 0 0 70.37 26L9.17 132A19 19 0 1 1 -9.56 103.63C35.44 98.23 102.19 102 148.19 62"/></mask>
+                    <mask id="trazo-g" maskUnits="userSpaceOnUse" x="-60" y="-20" width="360" height="220"><path pathLength="1" d="M239.49 27.01A77 77 0 1 0 267 90L267 80L188 80"/></mask>
+                    <g mask="url(#trazo-a)"><path class="trazo__a" d="M29.96 117.99L19.27 136.5L18.7 137.5Q15.08 143.77 9 147.7Q1.97 152.23 -6.38 152.48Q-14.74 152.73 -22.02 148.62Q-28.33 145.07 -32.31 139.03Q-36.3 132.99 -37.1 125.8Q-38.02 117.49 -34.51 109.9Q-31 102.31 -24.07 97.63Q-18.07 93.58 -10.88 92.71L-10.87 92.71L-4.87 91.99L-4.86 92.07Q5.49 91.06 23.22 89.89Q64.09 87.18 83.13 83.33Q113.71 77.16 128.91 63.75L138.92 54.94L139.01 55.05Q139.04 55.01 139.06 54.97L139.27 55.34L182.66 130.5L163.61 141.5L132.81 88.15Q114.91 99.36 87.48 104.9Q67.01 109.03 24.68 111.84Q1.73 113.36 -8.24 114.55Q-8.25 114.55 -8.25 114.55Q-12.67 115.09 -14.54 119.14Q-16.41 123.18 -13.96 126.9Q-11.5 130.63 -7.04 130.49Q-2.58 130.36 -0.36 126.5L0.22 125.5L3.44 119.93Q12.18 119.18 25.11 118.32Q27.57 118.16 29.96 117.99ZM120.18 22.28Q111.89 31.35 106.26 42.16L100.1 31.5Q96.74 25.67 90 25.67Q83.26 25.67 79.9 31.5L51.25 81.12Q39.43 82.27 24.6 83.28L60.84 20.5Q65.01 13.29 72.06 8.85Q80.28 3.67 90 3.67Q99.72 3.67 107.94 8.85Q114.99 13.29 119.16 20.5Z"/></g>
+                    <g mask="url(#trazo-g)"><path class="trazo__g" d="M125.46 99.56Q126.56 104.76 128.52 109.86Q134.32 124.87 146.37 135.54Q157.15 145.07 170.91 149.25Q184.67 153.43 198.93 151.51Q214.88 149.35 228.05 140.1Q241.21 130.84 248.64 116.57Q254.92 104.5 255.92 91L196 91L196 69L267 69Q269.19 69 271.21 69.84Q273.23 70.67 274.78 72.22Q276.33 73.77 277.16 75.79Q278 77.81 278 80L278 90Q278 90.28 277.99 90.56Q277.01 109.71 268.16 126.72Q258.25 145.76 240.7 158.1Q223.14 170.44 201.87 173.31Q182.87 175.87 164.51 170.3Q146.16 164.72 131.8 152.02Q115.72 137.8 108 117.78Q106.01 112.62 104.69 107.37Q116.01 104.05 125.46 99.56ZM236.68 39.35Q226.49 29.19 213 24.2Q197.91 18.62 181.94 20.61Q165.97 22.6 152.7 31.71Q142.08 39.02 135.04 49.7L124.61 58.88Q116.54 66 103.41 70.95Q106.17 54.98 114.59 40.91Q124.44 24.45 140.24 13.59Q157.92 1.43 179.22 -1.23Q200.51 -3.88 220.64 3.57Q238.63 10.22 252.21 23.76Z"/></g>
+                </svg>
+                <h1>Páginas web y software para tu negocio.</h1>
+                <p>Cuéntanos tu idea y recibe una propuesta con alcance, precio y fechas.</p>
+                <div class="acciones">
+                    <a href="https://wa.me/51932341719?text=Hola%2C%20quiero%20cotizar%20mi%20proyecto." target="_blank" rel="noopener noreferrer" class="boton boton--claro">Cotizar mi proyecto</a>
+                    <a href="#portafolio" class="boton boton--linea">Ver portafolio</a>
+                </div>
+            </div>
+            <button type="button" class="portada__pausa" data-pausa-bucles hidden>Pausar</button>
+        </section>
+        <!-- CONÓCEME -->
+        <section id="sobre-mi" class="conoceme">
+            <svg class="lazo lazo--bajada" viewBox="0 0 1440 250" aria-hidden="true"><path pathLength="1" d="M1460 40C1250 10 1080 170 930 190C800 205 770 60 850 55C930 52 920 215 740 215C480 215 300 90 -20 190"/></svg>
+            <div class="ancho">
+                <div class="carpeta">
+                    <p class="carpeta__pestana">Conóceme</p>
+                    <div class="conoceme__texto">
+                        <h2>Hola, soy Gustavo Montes.</h2>
+                        <p>Fundé Alsha Group porque me interesa crear herramientas que hagan más sencillo el trabajo de las personas y los negocios. Me dedico al desarrollo web y a la gestión de bases de datos.</p>
+                        <p>Trabajo de forma práctica: entender, construir y mejorar.</p>
+                        <a href="#contacto" class="boton boton--principal">Cuéntame tu idea</a>
+                    </div>
+                    <div class="conoceme__foto">
+                        <img src="/imagenes/gustavo-perfil-400.webp" th:src="@{/imagenes/gustavo-perfil-400.webp}" th:srcset="@{/imagenes/gustavo-perfil-400.webp} + ' 400w, ' + @{/imagenes/gustavo-perfil-800.webp} + ' 800w'" sizes="(min-width: 900px) 360px, 70vw" alt="Gustavo Montes, fundador de Alsha Group" width="800" height="800" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="portada__marco">
-                    <img src="/imagenes/portada-mockup.webp" th:src="@{/imagenes/portada-mockup.webp}" th:srcset="@{/imagenes/portada-mockup-720.webp} + ' 720w' + ', ' + @{/imagenes/portada-mockup.webp} + ' 1200w'" sizes="(min-width: 1000px) 58vw, 100vw" alt="Tres celulares con proyectos de Alsha Group: GreysiStore, Botica Ya y ALSHAFACTURAS" width="1200" height="1200" fetchpriority="high" decoding="async">
-                    <video data-bucle="/video/portada.mp4" data-bucle-movil="/video/portada-movil.mp4" th:attr="data-bucle=@{/video/portada.mp4},data-bucle-movil=@{/video/portada-movil.mp4}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-                    <button type="button" class="portada__pausa" data-bucle-pausa hidden>Pausar</button>
-                </div>
             </div>
         </section>
-
-        <!-- SERVICIOS -->
-        <section id="servicios" class="seccion">
+        <!-- PORTAFOLIO: cada captura se recorre sola al bajar. -->
+        <section id="portafolio" class="portafolio">
+            <svg class="lazo lazo--cruce" viewBox="0 0 1440 220" aria-hidden="true"><path pathLength="1" d="M-20 120C300 60 520 190 690 150C800 122 790 20 725 20C660 20 650 122 760 150C960 200 1160 90 1460 130"/></svg>
             <div class="ancho">
-                <div class="titulo">
-                    <h2>Tu negocio en internet, bien presentado.</h2>
-                    <p>Elige por dónde empezar. Si no lo tienes claro, cuéntanos tu caso y te orientamos.</p>
-                </div>
-                <div class="servicios">
-                    <a href="#contacto" data-servicio="Página web para negocio" class="servicio servicio--web">
-                        <span class="servicio__flecha" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-                        <h3>Página web para tu negocio</h3>
-                        <p>Institucional, de campaña o tienda en línea, con tu catálogo y las integraciones que acordemos.</p>
-                        <span class="servicio__accion">Cotizar mi página web</span>
-                        <span class="servicio__mockup"><img src="/imagenes/servicio-web.webp" th:src="@{/imagenes/servicio-web.webp}" th:srcset="@{/imagenes/servicio-web-700.webp} + ' 700w' + ', ' + @{/imagenes/servicio-web.webp} + ' 1400w'" sizes="(min-width: 800px) 50vw, 100vw" alt="" width="1400" height="1000" loading="lazy" decoding="async"></span>
-                    </a>
-                    <a href="#contacto" data-servicio="Perfil profesional" class="servicio servicio--perfil">
-                        <span class="servicio__flecha" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-                        <h3>Página de perfil profesional</h3>
-                        <p>Quién eres, tu trabajo y tus canales de contacto, bien presentados también en el celular.</p>
-                        <span class="servicio__accion">Cotizar mi perfil web</span>
-                        <span class="servicio__mockup"><img src="/imagenes/servicio-perfil.webp" th:src="@{/imagenes/servicio-perfil.webp}" th:srcset="@{/imagenes/servicio-perfil-700.webp} + ' 700w' + ', ' + @{/imagenes/servicio-perfil.webp} + ' 1000w'" sizes="(min-width: 800px) 50vw, 100vw" alt="" width="1000" height="1000" loading="lazy" decoding="async"></span>
-                    </a>
-                    <a href="#contacto" data-servicio="Soporte y mantenimiento" class="servicio servicio--soporte">
-                        <span class="servicio__flecha" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-                        <h3>Soporte y mantenimiento</h3>
-                        <p>Correcciones, actualizaciones y ayuda para que tu página o sistema siga funcionando bien.</p>
-                        <span class="servicio__accion">Pedir soporte</span>
-                        <span class="servicio__mockup"><img src="/imagenes/servicio-soporte.webp" th:src="@{/imagenes/servicio-soporte.webp}" th:srcset="@{/imagenes/servicio-soporte-700.webp} + ' 700w' + ', ' + @{/imagenes/servicio-soporte.webp} + ' 1000w'" sizes="(min-width: 800px) 50vw, 100vw" alt="" width="1000" height="1000" loading="lazy" decoding="async"></span>
-                    </a>
-                    <a href="#contacto" data-servicio="Software a medida" class="servicio servicio--software">
-                        <span class="servicio__flecha" aria-hidden="true"><svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
-                        <h3>Software a medida</h3>
-                        <p>Un sistema para tus ventas, tu inventario u otro proceso de tu negocio, definido contigo antes de empezar.</p>
-                        <span class="servicio__accion">Cotizar un sistema</span>
-                        <span class="servicio__mockup"><img src="/imagenes/servicio-software.webp" th:src="@{/imagenes/servicio-software.webp}" th:srcset="@{/imagenes/servicio-software-700.webp} + ' 700w' + ', ' + @{/imagenes/servicio-software.webp} + ' 1400w'" sizes="(min-width: 800px) 50vw, 100vw" alt="" width="1400" height="1000" loading="lazy" decoding="async"></span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- PORTAFOLIO: capturas completas que se desplazan dentro de su ventana al bajar. -->
-        <section id="portafolio" class="seccion portafolio">
-            <div class="ancho">
-                <div class="titulo">
-                    <h2>Portafolio: tres proyectos por dentro.</h2>
-                    <p>Una tienda, una botica y un sistema de ventas. Sigue bajando para recorrer cada uno.</p>
+                <div class="titular">
+                    <h2>Proyectos destacados</h2>
+                    <p>Una tienda, una botica y un sistema de ventas.</p>
                 </div>
                 <ol class="proyectos">
-                <li class="proyecto proyecto--rosa">
-                    <div class="proyecto__panel">
+                    <li class="proyecto proyecto--cielo" data-cursor="GreysiStore">
+                        <div class="proyecto__vista"><img src="/imagenes/portafolio-greysistore-movil.webp" th:src="@{/imagenes/portafolio-greysistore-movil.webp}" alt="Catálogo de GreysiStore en el celular, con productos de maquillaje" width="640" height="2790" loading="lazy" decoding="async"></div>
                         <div class="proyecto__texto">
+                            <p class="proyecto__tipo">Tienda en línea</p>
                             <h3>GreysiStore</h3>
                             <p>Tienda de maquillaje y salón de belleza con pedidos por WhatsApp.</p>
                             <ul>
                                 <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Catálogo por categorías y carrito</li>
                                 <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Reserva de citas del salón</li>
-                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Panel para productos, pedidos y stock</li>
+                                <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Panel de productos, pedidos y stock</li>
                             </ul>
                             <p class="proyecto__tecnica">Java, Spring Boot y Thymeleaf</p>
-                            <a href="#contacto" data-servicio="Página web para negocio" class="boton boton--tinta">Quiero una tienda así</a>
+                            <a href="#contacto" data-servicio="Página web para negocio" class="boton boton--noche">Quiero una tienda así</a>
                         </div>
-                        <div class="ventana">
-                            <div class="ventana__barra" aria-hidden="true"><i></i><i></i><i></i></div>
-                            <div class="ventana__vista">
-                                <picture>
-                                    <source media="(max-width: 699px)" th:srcset="@{/imagenes/portafolio-greysistore-movil.webp}" width="640" height="2790">
-                                    <img src="/imagenes/portafolio-greysistore.webp" th:src="@{/imagenes/portafolio-greysistore.webp}" th:srcset="@{/imagenes/portafolio-greysistore-900.webp} + ' 900w' + ', ' + @{/imagenes/portafolio-greysistore.webp} + ' 1600w'" sizes="(min-width: 1280px) 760px, (min-width: 1000px) 60vw, 88vw" alt="Catálogo de GreysiStore con quince productos de maquillaje" width="1600" height="3050" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
-                </li>
-                <li class="proyecto proyecto--verde">
-                    <div class="proyecto__panel">
+                    </li>
+                    <li class="proyecto proyecto--papel" data-cursor="Botica Ya">
+                        <div class="proyecto__vista"><img src="/imagenes/portafolio-boticaya-movil.webp" th:src="@{/imagenes/portafolio-boticaya-movil.webp}" alt="Portada de Botica Ya en el celular, con buscador y productos" width="640" height="2790" loading="lazy" decoding="async"></div>
                         <div class="proyecto__texto">
+                            <p class="proyecto__tipo">Botica en línea</p>
                             <h3>Botica Ya</h3>
-                            <p>Botica en línea, hecha en equipo. Gustavo desarrolló la API del catálogo y su base de datos.</p>
+                            <p>Hecha en equipo. Gustavo desarrolló la API del catálogo y su base de datos.</p>
                             <ul>
                                 <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Búsqueda por nombre, marca o categoría</li>
                                 <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Carrito y pasos de compra</li>
                                 <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Catálogo conectado a PostgreSQL</li>
                             </ul>
                             <p class="proyecto__tecnica">React, TypeScript, Express y PostgreSQL</p>
-                            <a href="#contacto" data-servicio="Página web para negocio" class="boton boton--tinta">Quiero una web así</a>
+                            <a href="#contacto" data-servicio="Página web para negocio" class="boton boton--noche">Quiero una web así</a>
                         </div>
-                        <div class="ventana">
-                            <div class="ventana__barra" aria-hidden="true"><i></i><i></i><i></i></div>
-                            <div class="ventana__vista">
-                                <picture>
-                                    <source media="(max-width: 699px)" th:srcset="@{/imagenes/portafolio-boticaya-movil.webp}" width="640" height="2790">
-                                    <img src="/imagenes/portafolio-boticaya.webp" th:src="@{/imagenes/portafolio-boticaya.webp}" th:srcset="@{/imagenes/portafolio-boticaya-900.webp} + ' 900w' + ', ' + @{/imagenes/portafolio-boticaya.webp} + ' 1600w'" sizes="(min-width: 1280px) 760px, (min-width: 1000px) 60vw, 88vw" alt="Portada de Botica Ya con buscador y productos destacados" width="1600" height="2481" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
-                </li>
-                <li class="proyecto proyecto--lila">
-                    <div class="proyecto__panel">
+                    </li>
+                    <li class="proyecto proyecto--azul" data-cursor="ALSHAFACTURAS">
+                        <div class="proyecto__vista"><img src="/imagenes/portafolio-alshafacturas-movil.webp" th:src="@{/imagenes/portafolio-alshafacturas-movil.webp}" alt="Lista de productos de ALSHAFACTURAS en el celular, con datos de ejemplo" width="640" height="2790" loading="lazy" decoding="async"></div>
                         <div class="proyecto__texto">
+                            <p class="proyecto__tipo">Sistema de ventas</p>
                             <h3>ALSHAFACTURAS</h3>
                             <p>Nuestro sistema para bodegas, minimarkets y almacenes. Está en desarrollo.</p>
                             <ul>
@@ -183,34 +151,64 @@
                                 <li><svg class="icono" aria-hidden="true"><use href="#i-check"></use></svg> Usuarios con permisos por rol</li>
                             </ul>
                             <p class="proyecto__tecnica">React, Spring Boot y PostgreSQL</p>
-                            <a href="#alshafacturas" class="boton boton--tinta">Ver el sistema <svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+                            <a href="#alshafacturas" class="boton boton--noche">Ver el sistema</a>
                         </div>
-                        <div class="ventana">
-                            <div class="ventana__barra" aria-hidden="true"><i></i><i></i><i></i></div>
-                            <div class="ventana__vista">
-                                <picture>
-                                    <source media="(max-width: 699px)" th:srcset="@{/imagenes/portafolio-alshafacturas-movil.webp}" width="640" height="2790">
-                                    <img src="/imagenes/portafolio-alshafacturas.webp" th:src="@{/imagenes/portafolio-alshafacturas.webp}" th:srcset="@{/imagenes/portafolio-alshafacturas-900.webp} + ' 900w' + ', ' + @{/imagenes/portafolio-alshafacturas.webp} + ' 1600w'" sizes="(min-width: 1280px) 760px, (min-width: 1000px) 60vw, 88vw" alt="Lista de productos de ALSHAFACTURAS con precios y stock de ejemplo" width="1600" height="2062" loading="lazy" decoding="async">
-                                </picture>
-                            </div>
-                        </div>
-                    </div>
-                </li>
+                    </li>
                 </ol>
             </div>
         </section>
-
+        <!-- FRASE Y CINTA -->
+        <section class="frase" aria-label="Cómo lo hacemos">
+            <p class="frase__texto ancho" data-frase>Nosotros lo pensamos, lo diseñamos y lo programamos. Tú te ocupas de vender.</p>
+            <div class="cinta" aria-hidden="true"><div class="cinta__pista"><div><span>Páginas web</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"><span>Tiendas en línea</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"><span>Perfiles profesionales</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"><span>Software a medida</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"><span>Soporte</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"></div><div><span>Páginas web</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"><span>Tiendas en línea</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"><span>Perfiles profesionales</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"><span>Software a medida</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"><span>Soporte</span><img src="/imagenes/simbolo-blanco.svg" th:src="@{/imagenes/simbolo-blanco.svg}" alt="" width="358" height="200"></div></div></div>
+        </section>
+        <!-- SERVICIOS: tarjetas colgadas del lazo -->
+        <section id="servicios" class="colgados">
+            <div class="titular titular--tinta ancho">
+                <h2>Elige por dónde empezar</h2>
+                <p>Si no lo tienes claro, cuéntanos tu caso y te orientamos.</p>
+            </div>
+            <div class="colgados__zona">
+                <svg class="lazo lazo--rizos" viewBox="0 0 1440 200" aria-hidden="true"><path pathLength="1" d="M-20 90C-10 70 70 100 150 130C230 160 250 40 190 40C130 40 150 160 230 130C310 100 423 100 503 130C583 160 603 40 543 40C483 40 503 160 583 130C663 100 777 100 857 130C937 160 957 40 897 40C837 40 857 160 937 130C1017 100 1130 100 1210 130C1290 160 1310 40 1250 40C1190 40 1210 160 1290 130C1370 100 1470 120 1460 80"/></svg>
+                <div class="servicios">
+                    <a href="#contacto" data-servicio="Página web para negocio" class="servicio servicio--web" data-cursor="Cotizar">
+                        <span class="servicio__mockup"><img src="/imagenes/servicio-web-700.webp" th:src="@{/imagenes/servicio-web-700.webp}" alt="" width="700" height="500" loading="lazy" decoding="async"></span>
+                        <h3>Página web para tu negocio</h3>
+                        <p>Institucional, de campaña o tienda en línea, con tu catálogo.</p>
+                        <span class="servicio__accion">Cotizar mi página web <svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                    </a>
+                    <a href="#contacto" data-servicio="Perfil profesional" class="servicio servicio--perfil" data-cursor="Cotizar">
+                        <span class="servicio__mockup"><img src="/imagenes/servicio-perfil-700.webp" th:src="@{/imagenes/servicio-perfil-700.webp}" alt="" width="700" height="700" loading="lazy" decoding="async"></span>
+                        <h3>Página de perfil profesional</h3>
+                        <p>Quién eres, tu trabajo y tus canales de contacto.</p>
+                        <span class="servicio__accion">Cotizar mi perfil web <svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                    </a>
+                    <a href="#contacto" data-servicio="Soporte y mantenimiento" class="servicio servicio--soporte" data-cursor="Cotizar">
+                        <span class="servicio__mockup"><img src="/imagenes/servicio-soporte-700.webp" th:src="@{/imagenes/servicio-soporte-700.webp}" alt="" width="700" height="700" loading="lazy" decoding="async"></span>
+                        <h3>Soporte y mantenimiento</h3>
+                        <p>Correcciones, actualizaciones y ayuda para que todo siga funcionando.</p>
+                        <span class="servicio__accion">Pedir soporte <svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                    </a>
+                    <a href="#contacto" data-servicio="Software a medida" class="servicio servicio--software" data-cursor="Cotizar">
+                        <span class="servicio__mockup"><img src="/imagenes/servicio-software-700.webp" th:src="@{/imagenes/servicio-software-700.webp}" alt="" width="700" height="500" loading="lazy" decoding="async"></span>
+                        <h3>Software a medida</h3>
+                        <p>Un sistema para tus ventas, tu inventario u otro proceso.</p>
+                        <span class="servicio__accion">Cotizar un sistema <svg class="icono" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                    </a>
+                </div>
+            </div>
+        </section>
         <!-- ALSHAFACTURAS: pantallas reales del sistema con datos ficticios. -->
-        <section id="alshafacturas" class="seccion producto">
+        <section id="alshafacturas" class="producto">
             <div class="ancho">
                 <div class="titulo">
                     <div>
                         <p class="estado">En desarrollo</p>
-                        <h2>ALSHAFACTURAS: vende, compra y controla tu stock en un solo sistema.</h2>
+                        <h2>ALSHAFACTURAS: ventas, compras y stock en un solo sistema.</h2>
                     </div>
                     <div>
                         <p>Nuestro propio sistema para bodegas, minimarkets y almacenes. Tu personal entra con su cuenta y ve solo lo que le corresponde.</p>
-                        <a href="#contacto" data-servicio="ALSHAFACTURAS SaaS" class="boton boton--tinta">Solicitar información</a>
+                        <a href="#contacto" data-servicio="ALSHAFACTURAS SaaS" class="boton boton--noche">Solicitar información</a>
                     </div>
                 </div>
                 <div class="pantallas" data-pantallas>
@@ -266,44 +264,50 @@
             </div>
         </section>
 
-        <!-- PROCESO -->
-        <section id="proceso" class="seccion">
+        <!-- HERRAMIENTAS -->
+        <section id="herramientas" class="herramientas">
             <div class="ancho">
-                <div class="titulo">
-                    <h2>De tu idea a tu página publicada.</h2>
-                    <p>Sabes qué incluye, cuánto cuesta y cuándo se entrega antes de empezar.</p>
+                <div class="herramientas__fila">
+                    <div>
+                        <h2>Con qué construimos</h2>
+                        <p>Elegimos la herramienta según lo que tu proyecto necesita: una página sencilla no lleva lo mismo que un sistema de ventas.</p>
+                    </div>
+                    <ul class="tablero" data-tablero>
+                        <li><img src="/imagenes/tec-react.svg" th:src="@{/imagenes/tec-react.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>React</span></li>
+                        <li><img src="/imagenes/tec-typescript.svg" th:src="@{/imagenes/tec-typescript.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>TypeScript</span></li>
+                        <li><img src="/imagenes/tec-angular.svg" th:src="@{/imagenes/tec-angular.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>Angular</span></li>
+                        <li><img src="/imagenes/tec-java.svg" th:src="@{/imagenes/tec-java.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>Java</span></li>
+                        <li><img src="/imagenes/tec-spring.svg" th:src="@{/imagenes/tec-spring.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>Spring Boot</span></li>
+                        <li><img src="/imagenes/tec-php.svg" th:src="@{/imagenes/tec-php.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>PHP</span></li>
+                        <li><img src="/imagenes/tec-postgresql.svg" th:src="@{/imagenes/tec-postgresql.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>PostgreSQL</span></li>
+                        <li><img src="/imagenes/tec-mysql.svg" th:src="@{/imagenes/tec-mysql.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>MySQL</span></li>
+                        <li><img src="/imagenes/tec-docker.svg" th:src="@{/imagenes/tec-docker.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>Docker</span></li>
+                        <li><img src="/imagenes/tec-git.svg" th:src="@{/imagenes/tec-git.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>Git</span></li>
+                        <li><img src="/imagenes/tec-html.svg" th:src="@{/imagenes/tec-html.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>HTML</span></li>
+                        <li><img src="/imagenes/tec-css.svg" th:src="@{/imagenes/tec-css.svg}" alt="" loading="lazy" decoding="async" draggable="false"><span>CSS</span></li>
+                    </ul>
                 </div>
-                <ol class="pasos">
-                <li><h3>Nos cuentas tu idea</h3><p>Por WhatsApp o con el formulario. Basta con explicar qué haces y qué necesitas.</p></li>
-                <li><h3>Recibes una propuesta</h3><p>Con alcance, entregables, precio y fechas, para que decidas con todo claro.</p></li>
-                <li><h3>Lo construimos</h3><p>Desarrollamos lo acordado y lo adaptamos a celular, tablet y computadora.</p></li>
-                <li><h3>Lo publicamos</h3><p>Tu proyecto queda en línea, con el periodo de soporte que indica tu cotización.</p></li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- SOBRE MÍ -->
-        <section id="sobre-mi" class="seccion">
-            <div class="ancho sobre">
-                <div class="sobre__foto">
-                    <img src="/imagenes/gustavo-perfil-800.webp" th:src="@{/imagenes/gustavo-perfil-800.webp}" th:srcset="@{/imagenes/gustavo-perfil-400.webp} + ' 400w' + ', ' + @{/imagenes/gustavo-perfil-800.webp} + ' 800w' + ', ' + @{/imagenes/gustavo-perfil.webp} + ' 1254w'" sizes="(min-width: 1280px) 500px, (min-width: 900px) 40vw, 92vw" alt="Gustavo Montes, fundador de Alsha Group" width="1254" height="1254" loading="lazy" decoding="async">
-                </div>
-                <div class="sobre__texto">
-                    <h2>Hola, soy Gustavo Montes.</h2>
-                    <p>Fundé Alsha Group porque me interesa crear herramientas que hagan más sencillo el trabajo de las personas y los negocios. Me dedico al desarrollo web y a la gestión de bases de datos.</p>
-                    <p>Combino lo que aprendo con proyectos propios, como ALSHAFACTURAS, y una forma práctica de trabajar: entender, construir y mejorar.</p>
-                    <dl class="habilidades">
+                <dl class="habilidades">
                     <div><dt>Páginas y aplicaciones web</dt><dd>HTML, CSS, TypeScript, React, Angular</dd></div>
                     <div><dt>Sistemas y backend</dt><dd>Java, Spring Boot, PHP, C++</dd></div>
                     <div><dt>Bases de datos</dt><dd>SQL, PostgreSQL, MySQL, Oracle</dd></div>
                     <div><dt>Soporte y herramientas</dt><dd>Soporte TI, Git, GitHub, Docker</dd></div>
                     </dl>
-                </div>
             </div>
         </section>
-
+        <!-- PROCESO -->
+        <section id="proceso" class="proceso">
+            <div class="titular titular--tinta ancho">
+                <h2>¿Cómo trabajamos?</h2>
+                <p>Sabes qué incluye, cuánto cuesta y cuándo se entrega antes de empezar.</p>
+            </div>
+            <div class="proceso__zona">
+                <svg class="lazo lazo--rizos" viewBox="0 0 1440 200" aria-hidden="true"><path pathLength="1" d="M-20 90C167 70 247 100 327 130C407 160 427 40 367 40C307 40 327 160 407 130C487 100 600 100 680 130C760 160 780 40 720 40C660 40 680 160 760 130C840 100 953 100 1033 130C1113 160 1133 40 1073 40C1013 40 1033 160 1113 130C1193 100 1293 120 1460 80"/></svg>
+                <ol class="pasos"><li><h3>Nos cuentas tu idea</h3><p>Por WhatsApp o con el formulario. Basta con explicar qué haces y qué necesitas.</p></li><li><h3>Recibes una propuesta</h3><p>Con alcance, entregables, precio y fechas, para que decidas con todo claro.</p></li><li><h3>Lo construimos</h3><p>Desarrollamos lo acordado y lo adaptamos a celular, tablet y computadora.</p></li><li><h3>Lo publicamos</h3><p>Tu proyecto queda en línea, con el periodo de soporte que indica tu cotización.</p></li></ol>
+            </div>
+        </section>
         <!-- PREGUNTAS FRECUENTES -->
-        <section id="preguntas" class="seccion">
+        <section id="preguntas" class="dudas">
             <div class="ancho preguntas">
                 <div class="preguntas__titulo">
                     <h2>Preguntas frecuentes</h2>
@@ -335,7 +339,7 @@
         </section>
 
         <!-- SOLICITUD COMERCIAL: no cobra, no crea cuentas y no confirma contrataciones. -->
-        <section id="contacto" class="seccion contacto">
+        <section id="contacto" class="contacto">
             <div class="ancho contacto__contenido">
                 <div class="contacto__texto">
                     <h2>Cuéntanos qué necesitas.</h2>
@@ -393,13 +397,13 @@
     <footer class="pie">
         <div class="ancho">
             <div class="pie__fila">
-                <p class="pie__marca">Alsha <span>Group</span></p>
+                <p>Páginas web y software para negocios en Perú.</p>
                 <nav aria-label="Secciones">
-                <a href="#servicios">Servicios</a>
+                <a href="#sobre-mi">Conóceme</a>
                 <a href="#portafolio">Portafolio</a>
+                <a href="#servicios">Servicios</a>
                 <a href="#alshafacturas">ALSHAFACTURAS</a>
                 <a href="#proceso">Cómo trabajamos</a>
-                <a href="#sobre-mi">Sobre mí</a>
                 <a href="#preguntas">Preguntas</a>
                 <a href="#contacto">Contacto</a>
                 </nav>
@@ -437,6 +441,7 @@
             </details>
             <p class="pie__legal">&copy; 2026 Alsha Group, Gustavo Montes. Lima, Perú. Todos los derechos reservados.</p>
         </div>
+        <p class="pie__marca" aria-hidden="true" data-letras>Alsha</p>
     </footer>
 
     <!-- Visor nativo: foco y teclado dentro del diálogo; los enlaces funcionan también sin JavaScript. -->

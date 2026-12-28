@@ -209,7 +209,6 @@ test('El portafolio enlaza cada proyecto con el formulario o con su sección', (
 test('Sin movimiento disponible, el título queda completo y el recorrido automático no aparece', () => {
     const dom = setup(), d = dom.window.document;
     assert.equal(d.querySelector('h1').textContent, 'Páginas web y software para tu negocio.');
-    assert.equal(d.querySelector('.palabra__turno'), null);
     assert.equal(d.querySelector('[data-pausa]').hidden, true);
     dom.window.close();
 });
@@ -224,12 +223,29 @@ test('Cada servicio es un enlace que deja elegida su opción en el formulario', 
     }
 });
 
-test('El bucle de la portada tiene sus archivos y no se activa sin movimiento disponible', () => {
+test('Sin movimiento disponible, los titulares quedan enteros y no aparece el botón de pausa', () => {
     const d = setup().window.document;
-    const video = d.querySelector('[data-bucle]');
-    for (const ruta of [video.dataset.bucle, video.dataset.bucleMovil]) {
-        assert.ok(fs.existsSync(path.join(root, 'src/main/resources/static', ruta)), ruta);
+    assert.equal(d.querySelector('.letra'), null);
+    assert.equal(d.querySelector('[data-pausa-bucles]').hidden, true);
+    assert.equal(d.querySelector('.guia'), null);
+    for (const h2 of d.querySelectorAll('main h2')) assert.ok(h2.textContent.trim());
+});
+test('Los enlaces de cotizar de la cabecera y la portada abren WhatsApp con el mensaje escrito', () => {
+    const d = setup().window.document;
+    for (const a of [d.querySelector('.cabecera__cotizar'), d.querySelector('.portada .boton')]) {
+        const url = new URL(a.href);
+        assert.equal(url.origin + url.pathname, 'https://wa.me/51932341719');
+        assert.ok(url.searchParams.get('text').includes('cotizar'));
     }
-    assert.equal(video.hasAttribute('src'), false);
-    assert.equal(d.querySelector('[data-bucle-pausa]').hidden, true);
+});
+test('La pantalla de web caída solo usa archivos que sw.js guarda', () => {
+    const estaticos = path.join(root, 'src/main/resources/static');
+    const sw = fs.readFileSync(path.join(estaticos, 'sw.js'), 'utf8');
+    const guardados = [...sw.matchAll(/'(\/[\w./-]+\.\w+)'/g)].map(m => m[1]);
+    for (const ruta of guardados) assert.ok(fs.existsSync(path.join(estaticos, ruta)), ruta);
+    const d = new JSDOM(fs.readFileSync(path.join(estaticos, 'sin-conexion.html'), 'utf8')).window.document;
+    for (const el of d.querySelectorAll('[src],link[href]')) {
+        assert.ok(guardados.includes(el.getAttribute('src') || el.getAttribute('href')), el.outerHTML);
+    }
+    assert.ok(d.querySelector('a[href^="https://wa.me/51932341719"]'));
 });
