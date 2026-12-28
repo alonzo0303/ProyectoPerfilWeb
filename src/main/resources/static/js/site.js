@@ -143,24 +143,6 @@ document.querySelectorAll('[data-pantallas]').forEach(grupo => {
     actualizar();
 });
 
-// La portada nombra tres negocios y termina en «negocio.»; el texto real no cambia para lectores de pantalla.
-const palabra = document.querySelector('[data-palabras]');
-if (palabra && movimiento) {
-    const turnos = palabra.dataset.palabras.split(' ');
-    const mostrar = i => {
-        palabra.querySelector('.palabra__turno')?.remove();
-        palabra.classList.toggle('esta-girando', i < turnos.length);
-        if (i >= turnos.length) return;
-        const turno = document.createElement('span');
-        turno.className = 'palabra__turno';
-        turno.setAttribute('aria-hidden', 'true');
-        turno.textContent = turnos[i];
-        palabra.append(turno);
-        setTimeout(mostrar, 1100, i + 1);
-    };
-    setTimeout(mostrar, 1500, 0);
-}
-
 // El menú señala la sección que se está leyendo.
 if ('IntersectionObserver' in window) {
     const enlaces = new Map([...document.querySelectorAll('.cabecera__nav a')].map(a => [a.hash.slice(1), a]));
@@ -172,44 +154,107 @@ if ('IntersectionObserver' in window) {
     enlaces.forEach((_, id) => seccionActual.observe(document.getElementById(id)));
 }
 
-// El encabezado se retira al bajar y vuelve en cuanto se sube.
-const cabecera = document.querySelector('.cabecera');
-let posicion = window.scrollY;
-window.addEventListener('scroll', () => {
-    const actual = Math.max(0, window.scrollY);
-    if (Math.abs(actual - posicion) < 6) return;
-    const ocultar = actual > posicion && actual > 200 && menu.hidden && !cabecera.contains(document.activeElement);
-    cabecera.classList.toggle('esta-oculta', ocultar);
-    posicion = actual;
-}, {passive: true});
-cabecera.addEventListener('focusin', () => cabecera.classList.remove('esta-oculta'));
-
-// Portada: el bucle 3D se pide cuando la página ya cargó y se detiene fuera de la vista.
-const bucle = document.querySelector('[data-bucle]');
-const bucleBoton = document.querySelector('[data-bucle-pausa]');
-if (movimiento && 'IntersectionObserver' in window && !navigator.connection?.saveData) {
-    let detenido = false;
-    let visible = false;
-    const actualizar = () => {
-        if (visible && !detenido) bucle.play().catch(() => {});
-        else bucle.pause();
-    };
-    bucle.addEventListener('playing', () => {
-        bucle.classList.add('esta-listo');
-        bucleBoton.hidden = false;
-    }, { once: true });
-    bucleBoton.addEventListener('click', () => {
-        detenido = !detenido;
-        bucleBoton.textContent = detenido ? 'Reanudar' : 'Pausar';
-        actualizar();
+// Titulares: cada letra entra por separado; el lector de pantalla recibe la frase completa.
+function separar(elemento, porLetra) {
+    const palabras = elemento.textContent.trim().split(/\s+/);
+    if (elemento.matches('h2')) elemento.setAttribute('aria-label', palabras.join(' '));
+    let i = 0;
+    elemento.replaceChildren(...palabras.flatMap((texto, n) => {
+        const palabra = document.createElement('span');
+        palabra.className = 'palabra';
+        if (porLetra) {
+            for (const letra of texto) {
+                const span = document.createElement('span');
+                span.className = 'letra';
+                span.style.setProperty('--i', i++);
+                span.textContent = letra;
+                palabra.append(span);
+            }
+        } else {
+            palabra.style.setProperty('--i', n);
+            palabra.textContent = texto;
+        }
+        return n ? [' ', palabra] : [palabra];
+    }));
+}
+if (movimiento && 'IntersectionObserver' in window) {
+    const alVer = new IntersectionObserver(entradas => entradas.forEach(({target, isIntersecting}) => {
+        if (!isIntersecting) return;
+        target.classList.add('se-ve');
+        alVer.unobserve(target);
+    }), {rootMargin: '0px 0px -12% 0px'});
+    document.querySelectorAll('main h2').forEach(titulo => {
+        separar(titulo, true);
+        titulo.classList.add('con-letras');
+        alVer.observe(titulo);
     });
-    const iniciar = () => {
-        bucle.src = innerWidth < 700 ? bucle.dataset.bucleMovil : bucle.dataset.bucle;
-        new IntersectionObserver(([entrada]) => {
-            visible = entrada.isIntersecting;
-            actualizar();
-        }).observe(bucle);
+    document.querySelectorAll('[data-frase]').forEach(p => separar(p, false));
+    document.querySelectorAll('[data-letras]').forEach(p => separar(p, true));
+
+    // Un solo botón detiene lo que se mueve sin parar: las piezas de la portada y la cinta.
+    const pausa = document.querySelector('[data-pausa-bucles]');
+    pausa.hidden = false;
+    pausa.addEventListener('click', () => {
+        const detenido = document.documentElement.classList.toggle('sin-bucles');
+        pausa.textContent = detenido ? 'Reanudar' : 'Pausar';
+    });
+}
+
+// Con ratón: las piezas siguen al puntero, el icono lo acompaña y las herramientas se arrastran.
+if (movimiento && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const portada = document.querySelector('.portada');
+    portada.addEventListener('pointermove', event => {
+        portada.style.setProperty('--mx', (event.clientX / innerWidth - .5).toFixed(3));
+        portada.style.setProperty('--my', (event.clientY / innerHeight - .5).toFixed(3));
+    });
+
+    const guia = document.createElement('div');
+    guia.className = 'guia';
+    guia.setAttribute('aria-hidden', 'true');
+    const icono = document.createElement('img');
+    icono.src = document.querySelector('link[rel="icon"][type="image/svg+xml"]').href;
+    icono.alt = '';
+    const texto = document.createElement('span');
+    guia.append(icono, texto);
+    document.body.append(guia);
+    let x = 0, y = 0, gx = 0, gy = 0, cuadro = 0;
+    const seguir = () => {
+        gx += (x - gx) * .2;
+        gy += (y - gy) * .2;
+        guia.style.transform = `translate(${gx.toFixed(1)}px, ${gy.toFixed(1)}px)`;
+        cuadro = Math.abs(x - gx) + Math.abs(y - gy) > .3 ? requestAnimationFrame(seguir) : 0;
     };
-    if (document.readyState === 'complete') iniciar();
-    else window.addEventListener('load', iniciar, { once: true });
+    document.addEventListener('pointermove', event => {
+        x = event.clientX + 18;
+        y = event.clientY + 18;
+        if (!guia.classList.contains('esta-visible')) { gx = x; gy = y; }
+        const zona = event.target.closest?.('[data-cursor]');
+        texto.textContent = zona ? zona.dataset.cursor : '';
+        guia.classList.toggle('tiene-texto', Boolean(zona));
+        // Se aparta donde hay que leer o escribir con precisión.
+        guia.classList.toggle('esta-visible', !event.target.closest?.('form, dialog, .cabecera'));
+        cuadro ||= requestAnimationFrame(seguir);
+    });
+    document.documentElement.addEventListener('pointerleave', () => guia.classList.remove('esta-visible'));
+
+    const tablero = document.querySelector('[data-tablero]');
+    tablero.classList.add('se-arrastra');
+    tablero.addEventListener('pointerdown', event => {
+        const ficha = event.target.closest('li');
+        if (!ficha || event.button) return;
+        const inicio = {x: event.clientX - (Number(ficha.dataset.x) || 0), y: event.clientY - (Number(ficha.dataset.y) || 0)};
+        ficha.classList.add('en-mano');
+        ficha.setPointerCapture(event.pointerId);
+        const mover = e => {
+            ficha.dataset.x = e.clientX - inicio.x;
+            ficha.dataset.y = e.clientY - inicio.y;
+            ficha.style.setProperty('--x', `${ficha.dataset.x}px`);
+            ficha.style.setProperty('--y', `${ficha.dataset.y}px`);
+        };
+        ficha.addEventListener('pointermove', mover);
+        ficha.addEventListener('lostpointercapture', () => {
+            ficha.classList.remove('en-mano');
+            ficha.removeEventListener('pointermove', mover);
+        }, {once: true});
+    });
 }

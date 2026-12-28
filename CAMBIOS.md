@@ -49,3 +49,10 @@ Mejora acotada sobre la rama fotos-servicios: textos de lectura a 16 px, marcos 
 - Nueva sección Portafolio con GreysiStore, Botica Ya (proyecto en equipo) y ALSHAFACTURAS. Cada captura completa se recorre dentro de su ventana al bajar; en celular se usa la versión móvil de cada proyecto.
 - El negocio cambia en el título. Las pantallas de ALSHAFACTURAS avanzan solas en computadora, con botón de pausa.
 - Pasos, fotos, preguntas y menú responden al desplazamiento. Todo es CSS y JavaScript propio, sin librerías, y se desactiva si el visitante pide reducir el movimiento.
+
+## Identidad del lazo
+
+- La página toma los colores del logo (azul vivo, azul noche y cielo) y el lazo como hilo: se dibuja en la portada, cruza las secciones, sostiene los servicios y une los pasos.
+- Menú flotante siempre visible, portada con piezas de los proyectos, presentación en carpeta, tres proyectos en abanico, cinta de servicios, tablero de herramientas y el nombre a todo el ancho en el pie.
+- Un botón detiene las piezas y la cinta. Todo el movimiento es CSS y JavaScript propio y se desactiva si el visitante pide reducirlo.
+- Se retiran el video de la portada y las capturas grandes que ya no se usan. Los logotipos de tecnologías (`tec-*.svg`) pertenecen a sus dueños.
