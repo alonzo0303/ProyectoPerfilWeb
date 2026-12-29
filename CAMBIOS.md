@@ -52,7 +52,7 @@ Mejora acotada sobre la rama fotos-servicios: textos de lectura a 16 px, marcos 
 
 ## Identidad del lazo
 
-- La página toma los colores del logo (azul vivo, azul noche y cielo) y el lazo como hilo: se dibuja en la portada, cruza las secciones, sostiene los servicios y une los pasos.
+- La página toma los colores del logo (morado, violeta profundo y lila) y el lazo como hilo: se dibuja en la portada, cruza las secciones, sostiene los servicios y une los pasos.
 - Menú flotante siempre visible, portada con piezas de los proyectos, presentación en carpeta, tres proyectos en abanico, cinta de servicios, tablero de herramientas y el nombre a todo el ancho en el pie.
 - Un botón detiene las piezas y la cinta. Todo el movimiento es CSS y JavaScript propio y se desactiva si el visitante pide reducirlo.
 - Se retiran el video de la portada y las capturas grandes que ya no se usan. Los logotipos de tecnologías (`tec-*.svg`) pertenecen a sus dueños.

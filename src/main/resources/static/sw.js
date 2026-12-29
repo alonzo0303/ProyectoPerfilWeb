@@ -1,6 +1,6 @@
 // Muestra sin-conexion.html cuando la web no responde. No guarda ninguna otra página.
 // Si cambias uno de estos archivos, sube el número de versión.
-const GUARDADO = 'alsha-aviso-1';
+const GUARDADO = 'alsha-aviso-2';
 const AVISO = '/sin-conexion.html';
 const ARCHIVOS = [AVISO, '/css/aviso.css', '/fuentes/schibsted-grotesk.woff2', '/favicon.ico'];
 const CAIDA = [502, 503, 504];
