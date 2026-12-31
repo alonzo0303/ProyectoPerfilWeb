@@ -195,7 +195,7 @@ test('Las pantallas del sistema se alternan con clic y con el teclado', () => {
 test('El portafolio enlaza cada proyecto con el formulario o con su sección', () => {
     const dom = setup(), d = dom.window.document;
     const proyectos = [...d.querySelectorAll('.proyecto')];
-    assert.deepEqual(proyectos.map(p => p.querySelector('h3').textContent), ['GreysiStore', 'Botica Ya', 'ALSHAFACTURAS']);
+    assert.deepEqual(proyectos.map(p => p.querySelector('h3').textContent), ['GreysiStore', 'Botica Ya', 'ALSHAFACTURAS', 'Rocotito', 'Patilla', 'Sobremesa']);
     for (const proyecto of proyectos) {
         assert.ok(proyecto.querySelector('img').alt);
         const enlace = proyecto.querySelector('a');

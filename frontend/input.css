@@ -351,9 +351,9 @@ html.image-viewer-open { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) and (min-width: 1000px) {
   @supports (animation-timeline: view()) {
     .proyecto { animation: abanico linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
-    .proyecto:nth-child(1) { --de: translate(38%, 5rem) rotate(-9deg); }
-    .proyecto:nth-child(2) { --de: translate(0, 2rem); z-index: 1; }
-    .proyecto:nth-child(3) { --de: translate(-38%, 5rem) rotate(9deg); }
+    .proyecto:nth-child(3n+1) { --de: translate(38%, 5rem) rotate(-9deg); }
+    .proyecto:nth-child(3n+2) { --de: translate(0, 2rem); z-index: 1; }
+    .proyecto:nth-child(3n) { --de: translate(-38%, 5rem) rotate(9deg); }
   }
 }
 @keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
